@@ -6,246 +6,343 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#b5432a">
 <title>House Fund Tracker</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23b5432a'/%3E%3Cpath d='M12 34 32 16l20 18v16H12z' fill='%23fff'/%3E%3Crect x='27' y='38' width='10' height='12' fill='%23b5432a'/%3E%3C/svg%3E">
+<link rel="icon" href="/icon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+Tamil:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a family money ledger, shared and checked by three people
-   IDEA a builder's site ledger: brick-red ruling, hanging figures, each person's share as a course of the wall
-   PICTURE one wide bar of the whole pledged fund, split by person, paid part solid, the rest hatched
+/* VOICE everyday family tool, used mostly on a phone by an older parent: calm, large, unmistakable
+   IDEA a builder's site ledger: brick-red ruling, hanging rupee figures, each person's share as a course of the wall
+   PICTURE one wide bar of the whole fund split by person, paid part solid, the rest hatched
    COLOUR white ground, near-black ink, brick #b5432a, teal #0f766e, ochre #b7791f for the three members
-   TYPE Archivo wide 800 for figures and titles + Archivo / Noto Sans Tamil for text
-   LAYOUT laptop: title row with language switch and add button, fund bar full width, three member cards in a row, tabs below; phone: same order stacked, add button sticky at the bottom */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1c1917,#f3efe9);--mut:light-dark(#6b625a,#a99f95);--line:light-dark(#e7e1da,#2e2925);--panel:light-dark(#faf7f3,#1d1a17);--m1:light-dark(#b5432a,#e0735a);--m2:light-dark(#0f766e,#3fb3a6);--m3:light-dark(#b7791f,#e0a84a);--warn:light-dark(#b42318,#ff8a7a);--ok:light-dark(#0f766e,#3fb3a6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   TYPE Archivo wide 800 for figures and titles + Archivo / Noto Sans Tamil for text, 17px body on phones
+   LAYOUT phone: title + language, fund bar, three compact cards, two big tabs, list, sticky add button; forms are full-screen with a fixed Save bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1c1917,#f3efe9);--mut:light-dark(#6b625a,#a99f95);--line:light-dark(#e7e1da,#2e2925);--line2:light-dark(#b9b0a6,#5a524b);--panel:light-dark(#faf7f3,#1d1a17);--m1:light-dark(#b5432a,#e0735a);--m2:light-dark(#0f766e,#3fb3a6);--m3:light-dark(#b7791f,#e0a84a);--warn:light-dark(#b42318,#ff8a7a);--ok:light-dark(#0f766e,#3fb3a6)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip;margin:0}
-.ta body,html.ta{font-family:"Noto Sans Tamil",Archivo,system-ui,sans-serif}
-.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip;margin:0}
+html.ta body{font-family:"Noto Sans Tamil",Archivo,system-ui,sans-serif}
+button,input,select{font-family:inherit}
+.band{padding-block:clamp(16px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-header.band{border-top:6px solid var(--m1);padding-bottom:8px}
-.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
-h1{font:800 clamp(32px,5vw,48px)/1.05 Archivo,"Noto Sans Tamil",sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0}
+header.band{border-top:6px solid var(--m1);padding-bottom:4px;padding-top:max(16px,env(safe-area-inset-top,0px))}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{font:800 clamp(30px,5vw,48px)/1.05 Archivo,"Noto Sans Tamil",sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0}
+html.ta h1{font-family:"Noto Sans Tamil",sans-serif;font-stretch:100%}
+h2{font-size:21px;margin:0 0 6px}
 .lede{color:var(--mut);margin:6px 0 0}
-.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:none;color:var(--ink);padding:10px 14px;font:600 15px inherit;font-family:inherit;cursor:pointer;min-height:44px}
+.me{margin:8px 0 0;font-size:16px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--ink);padding:8px 14px;font-size:16px;font-weight:600;cursor:pointer;min-height:44px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.btn{border:0;border-radius:8px;background:var(--m1);color:#fff;font:700 16px/1 inherit;font-family:inherit;padding:14px 18px;cursor:pointer;min-height:44px}
-.btn:hover{filter:brightness(1.08)}.btn:focus-visible,.seg button:focus-visible,.ghost:focus-visible{outline:3px solid var(--m2);outline-offset:2px}
-.ghost{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 14px;font:600 15px inherit;font-family:inherit;cursor:pointer;min-height:44px}
-.ghost:hover{border-color:var(--mut)}
-.note{padding:12px 14px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--mut);margin-top:14px}
-.big{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:18px 0 10px}
-.big b{font:800 clamp(36px,6vw,64px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap}
+.btn{border:0;border-radius:10px;background:var(--m1);color:#fff;font-size:16px;font-weight:700;padding:12px 18px;cursor:pointer;min-height:48px}
+.btn.lg{font-size:18px;min-height:54px;padding:14px 22px}
+.btn:disabled{opacity:.6}
+.btn:hover{filter:brightness(1.07)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--m2);outline-offset:2px}
+.ghost{border:1px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 16px;font-size:16px;font-weight:600;cursor:pointer;min-height:48px}
+.linkbtn{border:0;background:none;color:var(--m1);font-size:16px;font-weight:600;text-decoration:underline;cursor:pointer;padding:6px 4px;min-height:40px}
+.linkbtn.danger{color:var(--warn)}
+.note{padding:12px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);margin-top:12px}
+.big{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;margin:10px 0 10px}
+.big b{font:800 clamp(36px,6vw,60px)/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap}
 .big span{color:var(--mut);font-size:17px}
-.fund{display:flex;height:64px;border-radius:6px;overflow:hidden;gap:3px}
+.fund{display:flex;height:56px;border-radius:8px;overflow:hidden;gap:3px}
 .seg2{position:relative;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,var(--bg)) 0 6px,color-mix(in srgb,var(--c) 10%,var(--bg)) 6px 12px)}
 .seg2 i{position:absolute;inset:0 auto 0 0;background:var(--c);transition:width .5s}
 @media(prefers-reduced-motion:reduce){.seg2 i{transition:none}}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;color:var(--mut);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;color:var(--mut);font-size:15px}
 .legend em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
-.legend em::before{content:"";width:12px;height:12px;border-radius:2px;background:var(--c)}
+.legend em::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
 .legend .h::before{background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px);border:1px solid var(--mut)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
-.card{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:16px;background:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:18px}
+.card{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.card .ch{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .card h3{margin:0;font-size:18px}
-.card .rem{font:800 30px/1.1 Archivo,sans-serif;font-stretch:110%;margin:10px 0 2px;white-space:nowrap}
-.card .lbl{color:var(--mut);font-size:14px}
-.bar{height:10px;background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:12px 0}
+.card .lbl{color:var(--mut);font-size:15px}
+.card .rem{font:800 30px/1.1 Archivo,sans-serif;font-stretch:110%;margin:6px 0 0;white-space:nowrap}
+.bar{height:10px;background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:10px 0 6px}
 .bar i{display:block;height:100%;background:var(--c)}
-.kv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:15px}
+details.dt summary{cursor:pointer;color:var(--m1);font-weight:600;font-size:15px;padding:6px 0;list-style:none}
+details.dt summary::-webkit-details-marker{display:none}
+details.dt summary::after{content:" ▾"}
+details.dt[open] summary::after{content:" ▴"}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:15px;padding-top:4px}
 .kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kv .sm{color:var(--mut);font-size:14px}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:18px;overflow-x:auto}
-.tabs button{border:0;background:none;color:var(--mut);font:700 16px inherit;font-family:inherit;padding:12px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;min-height:44px}
+.kv .sm{color:var(--mut)}
+.kv .tl{border-top:1px solid var(--line);padding-top:5px;font-weight:700}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:14px;align-items:flex-end}
+.tabs button{border:0;background:none;color:var(--mut);font-weight:700;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap;flex-shrink:0}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--m1)}
-.tabs .pri{font-size:18px;padding:12px 16px}
-.tabs .sec{font-size:14px;font-weight:600;padding:12px 10px}
+.tabs .pri{font-size:18px;padding:12px 16px;min-height:50px}
+.tabs .sec{font-size:15px;padding:12px 10px;min-height:46px}
 .tabs .tsep{flex:1 0 16px}
-.tabs .tsep+.sec{border-left:1px solid var(--line);border-radius:0}
-.tabs button{flex-shrink:0}
-@media(max-width:600px){.tabs{flex-wrap:wrap;overflow:visible;border-bottom:0}.tabs .pri{flex:1 1 0;border-bottom:3px solid var(--line);font-size:17px}.tabs .pri[aria-selected=true]{border-color:var(--m1)}.tabs .tsep{flex:0 0 100%;height:6px}.tabs .sec{flex:1 1 0;border:1px solid var(--line)!important;border-radius:8px!important;margin:0 3px;min-height:40px;padding:8px 4px}.tabs .sec[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)!important}}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center}
-select,input{font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--mut) 60%,transparent);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
-.filters select{width:auto;max-width:100%}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;color:var(--mut);font-weight:600;font-size:14px;border-bottom:1px solid var(--line);padding:8px}
-td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
-.sub{color:var(--mut);font-size:14px}
-.rowacts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
-.rowacts button{min-height:36px;padding:6px 10px;font-size:14px}
-.confirm{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;color:var(--warn);font-size:14px}
-.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:8px}
-.tot{display:flex;justify-content:space-between;padding:10px 8px;font-weight:700}
+.mine{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);margin-bottom:12px}
+.mine b{font:800 22px/1.1 Archivo,sans-serif;font-stretch:108%;white-space:nowrap}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.bar2 select{width:auto;flex:1 1 150px;max-width:260px}
+.bar2 .btn{margin-left:auto}
+select,input{font-size:17px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:48px;width:100%}
+.hint{font-size:15px;margin-top:6px;color:var(--mut)}.hint.w{color:var(--warn)}
+.err{color:var(--warn);font-size:15px;font-weight:600;min-height:0}
+.err:not(:empty){margin-bottom:8px}
+.sub{color:var(--mut);font-size:15px}
+.tap{color:var(--mut);font-size:15px;margin:4px 0 0}
+.empty{padding:26px 16px;text-align:center;color:var(--mut);border:1px dashed var(--line2);border-radius:10px;margin-top:10px}
+.mhead{display:flex;justify-content:space-between;gap:10px;padding:16px 4px 6px;font-weight:700;color:var(--mut);font-size:15px;border-bottom:2px solid var(--line)}
+.item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 6px;color:var(--ink);font-size:16px;cursor:pointer;border-radius:0}
+.item:hover{background:var(--panel)}
+.item .m{display:grid;gap:3px}
+.item .m b{font-size:17px;line-height:1.3}
+.item .meta{color:var(--mut);font-size:15px}
+.item .nt{font-size:15px}
+.item .amt{font:800 19px/1.3 Archivo,sans-serif;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
+.tot{display:flex;justify-content:space-between;padding:12px 6px;font-weight:700;font-size:17px}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);margin-right:6px;vertical-align:2px}
+.chip.r{border-color:var(--ok);color:var(--ok)}
+.bals{display:grid;gap:10px;margin:14px 0 18px}
+.bal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding:16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.bal .who2{font-size:18px}
+.bal .amt{font:800 clamp(24px,5vw,30px)/1 Archivo,sans-serif;font-stretch:110%;white-space:nowrap;display:block;margin-top:6px}
+.bal .btn{flex:0 0 auto}
+.allok{padding:18px;border-radius:12px;background:color-mix(in srgb,var(--ok) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--ok) 40%,var(--bg));font-size:17px;font-weight:600}
+.arow{padding:12px 4px;border-bottom:1px solid var(--line)}
+.arow .ameta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:4px}
+.arow .ad b:first-child{display:block}
 .crow{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .crow .b{height:14px;background:var(--panel);border-radius:3px;overflow:hidden}
 .crow .b i{display:block;height:100%;background:var(--m1)}
 .crow.s{padding-left:18px;font-size:15px}.crow.s .b i{background:color-mix(in srgb,var(--m1) 55%,var(--bg))}
 .crow .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .mgr{margin-top:28px;display:grid;gap:14px}
-.mcat{border:1px solid var(--line);border-radius:8px;padding:14px}
+.mcat{border:1px solid var(--line);border-radius:10px;padding:14px}
 .mcat h4{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:14px}
-.chip button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px;width:28px;height:28px;border-radius:50%}
-.chip button:hover{background:var(--line);color:var(--warn)}
+.tag{display:inline-flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 12px;font-size:15px}
+.tag button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px;width:32px;height:32px;border-radius:50%}
+.tag button:hover{background:var(--line);color:var(--warn)}
 .inl{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px}
 .pl{display:grid;gap:14px}
-.prow{display:grid;grid-template-columns:1fr 1fr 180px auto;gap:8px;align-items:end;margin-top:8px}
-label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
-h2{font-size:22px;margin:0 0 6px}
-.sheet{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:env(safe-area-inset-top,0px) 0 0}
-.sheet .in{background:var(--bg);width:min(560px,100%);max-height:100%;overflow:auto;border-radius:14px 14px 0 0;padding:22px max(20px,env(safe-area-inset-left,0px)) calc(22px + env(safe-area-inset-bottom,0px))}
-@media(min-width:700px){.sheet{align-items:center}.sheet .in{border-radius:14px}}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fgrid .full{grid-column:1/-1}
+.prow{display:grid;grid-template-columns:1fr 1fr 180px;gap:8px;align-items:end;margin-top:8px}
+label,.flbl{display:block;font-size:15px;color:var(--mut);margin-bottom:4px}
+/* sheets (forms) */
+.sheet{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet .in{background:var(--bg);width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:16px 16px 0 0}
+.sheet form{display:flex;flex-direction:column;min-height:0;flex:1}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
+.shead h2{margin:0;font-size:22px}
+.x{border:0;background:var(--panel);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer;flex:0 0 auto}
+.sbody{overflow:auto;padding:6px 20px 20px;flex:1;min-height:0;-webkit-overflow-scrolling:touch}
+.sbody .flbl{color:var(--ink);font-weight:700;font-size:16px;margin:20px 0 8px}
+.sfoot{padding:12px 20px calc(72px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.btns{display:flex;gap:10px}
+.btns .btn{flex:1}
+.amtbox{display:flex;align-items:center;gap:6px;border:2px solid var(--line2);border-radius:12px;padding:0 14px;background:var(--bg)}
+.amtbox:focus-within{border-color:var(--m1)}
+.amtbox span{font:800 28px Archivo,sans-serif;color:var(--mut)}
+.amtbox input{border:0;padding:12px 0;font:800 32px/1.1 Archivo,sans-serif;font-stretch:108%;min-height:60px;background:transparent;outline:none}
+.words{font-size:17px;font-weight:700;color:var(--m1);min-height:24px;margin-top:8px}
 .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.who button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 6px;font:600 15px inherit;font-family:inherit;cursor:pointer;min-height:48px}
-.who button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
-.hint{font-size:14px;margin-top:6px;color:var(--mut)}.hint.w{color:var(--warn)}
-.err{color:var(--warn);font-size:14px;min-height:20px;margin-top:8px}
+.who button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 6px;font-size:16px;font-weight:600;cursor:pointer;min-height:56px;line-height:1.25}
+.who button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg));box-shadow:inset 0 0 0 1px var(--c)}
+.arrow{text-align:center;font-size:22px;color:var(--mut);margin:8px 0 0}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pk{border:1.5px solid var(--line2);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:16px;font-weight:600;min-height:46px;cursor:pointer}
+.pk[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.daterow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.daterow input{flex:1 1 170px;width:auto}
+.kseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kseg button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font-size:17px;font-weight:700;min-height:52px;cursor:pointer}
+.kseg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.fullbox{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.delzone{margin-top:26px;padding-top:12px;border-top:1px dashed var(--line2)}
+.confirm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--warn);font-weight:700}
+.confirm .ghost{color:var(--ink)}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:16px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
 .fab{display:none}
-.owes{display:grid;gap:10px;margin:16px 0 26px}
-.owe{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:16px 18px;border-radius:8px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--warn);font-size:17px}
-.owe .amt{font:800 clamp(24px,4vw,32px)/1 Archivo,sans-serif;font-stretch:110%;white-space:nowrap}
-.kind{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--panel);border:1px solid var(--line);margin-right:6px}
-.kind.r{border-color:var(--ok);color:var(--ok)}
-.kv .ow{color:var(--warn)}.kv .od{color:var(--ok)}
-.linkbtn{border:0;background:none;color:var(--m1);font:600 15px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px;min-height:32px}
-.act td{font-size:15px}.act .what>span>b:first-child{display:block}
-@media(max-width:600px){.stack.act td.what{display:block}.stack.act td.what::before{display:block;margin-bottom:2px}}
+section.band:last-of-type{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.signedout section.band,.signedout #status{display:none}
+#pane-sum .big{margin-top:4px}
+@media(max-width:600px){html.ta .tabs .sec{font-size:14px;padding:8px 2px;margin:0 2px}html.ta .tabs .pri{font-size:16px}}
+@media(min-width:601px){
+ .sheet{align-items:center;padding:24px 0 72px}
+ .sheet .in{border-radius:16px;max-height:100%}
+ .sfoot{padding-bottom:16px;border-radius:0 0 16px 16px}
+}
 @media(max-width:600px){
- table{font-size:14px}th,td{padding:6px 4px}
- .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;font-weight:400}
- .stack td.n{text-align:right}
- .crow{grid-template-columns:1fr auto}.crow .b{grid-column:1/-1;grid-row:2}
- .prow{grid-template-columns:1fr 1fr}.inl{grid-template-columns:1fr}
- .fgrid{grid-template-columns:1fr}
- .acts .btn{display:none}
- .fab{display:block;position:sticky;bottom:0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);border-top:1px solid var(--line)}
+ body{font-size:17px}
+ .lede{display:none}
+ .deskonly{display:none!important}
+ .sheet .in{height:100%;border-radius:0}
+ .shead{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+ .tabs{flex-wrap:wrap;border-bottom:0;gap:0}
+ .tabs .pri{flex:1 1 0;border-bottom:3px solid var(--line);font-size:17px;padding:12px 6px;white-space:normal;line-height:1.2}
+ .tabs .pri[aria-selected=true]{border-color:var(--m1)}
+ .tabs .tsep{flex:0 0 100%;height:8px}
+ .tabs .sec{flex:1 1 0;border:1px solid var(--line2)!important;border-radius:10px;margin:0 3px;padding:8px 4px;font-size:15px}
+ .tabs .sec[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)!important}
+ .bar2 select{max-width:none}
+ .fab{display:block;position:sticky;bottom:0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(70px + env(safe-area-inset-bottom,0px));margin-top:-96px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-top:1px solid var(--line);z-index:5}
  .fab .btn{width:100%}
- .fund{height:48px}
+ .fund{height:44px}
+ .crow{grid-template-columns:1fr auto}.crow .b{grid-column:1/-1;grid-row:2}
+ .prow{grid-template-columns:1fr 1fr}.prow>div:last-child{grid-column:1/-1}.inl{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
  <div class="top">
-  <div><h1 id="t-title">House Fund</h1><p class="lede" id="t-lede">Contributions for our new home</p><p class="lede" id="meLine" hidden></p></div>
-  <div class="acts">
-   <div class="seg" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">English</button><button id="l-ta" aria-pressed="false">தமிழ்</button></div>
-   <button class="btn" id="addBtn" hidden>+ Add expense</button>
-  </div>
+  <h1 id="t-title">House Fund</h1>
+  <div class="seg" role="group" aria-label="Language"><button id="l-en" aria-pressed="true">English</button><button id="l-ta" aria-pressed="false">தமிழ்</button></div>
  </div>
- <div id="status" class="note" hidden></div>
+ <p class="lede" id="t-lede"></p>
+ <p class="me" id="meLine" hidden></p>
+ <div id="status" class="note" role="status" hidden></div>
 </div></header>
 
-<section class="band" style="padding-top:4px"><div class="wrap">
- <div class="big"><b id="bigSpent">₹0</b><span id="bigOf"></span></div>
- <div class="fund" id="fund" aria-label="Fund by member"></div>
- <div class="legend" id="legend"></div>
- <div class="cards" id="cards"></div>
-</div></section>
-
-<section class="band"><div class="wrap">
+<section class="band" style="padding-top:8px"><div class="wrap">
  <div class="tabs" role="tablist">
   <button role="tab" class="pri" id="tab-exp" aria-selected="true">Expenses</button>
-  <button role="tab" class="pri" id="tab-debt" aria-selected="false">Money owed</button>
+  <button role="tab" class="pri" id="tab-debt" aria-selected="false">Family transfers</button>
+  <button role="tab" class="pri" id="tab-sum" aria-selected="false">Summary</button>
   <span class="tsep"></span>
   <button role="tab" class="sec" id="tab-cat" aria-selected="false">Categories</button>
-  <button role="tab" class="sec" id="tab-pl" aria-selected="false">Pledges</button>
+  <button role="tab" class="sec" id="tab-pl" aria-selected="false">Shares</button>
   <button role="tab" class="sec" id="tab-act" aria-selected="false">Activity</button>
  </div>
- <div id="pane-act" hidden></div>
  <div id="pane-exp"></div>
- <div id="pane-cat" hidden></div>
  <div id="pane-debt" hidden></div>
+ <div id="pane-sum" hidden>
+  <div class="big"><b id="bigSpent">₹0</b><span id="bigOf"></span></div>
+  <div class="fund" id="fund"></div>
+  <div class="legend" id="legend"></div>
+  <div class="cards" id="cards"></div>
+ </div>
+ <div id="pane-cat" hidden></div>
  <div id="pane-pl" hidden></div>
+ <div id="pane-act" hidden></div>
 </div></section>
 
-<div class="fab" id="fab" hidden><button class="btn" id="addBtn2">+ Add expense</button></div>
+<div class="fab" id="fab" hidden><button class="btn lg" id="fabBtn"></button></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
+<!-- Expense form -->
 <div class="sheet" id="sheet" hidden><div class="in" role="dialog" aria-modal="true" aria-labelledby="f-h">
+ <div class="shead"><h2 id="f-h"></h2><button type="button" class="x" id="f-x" aria-label="Close">×</button></div>
  <form id="form" novalidate>
-  <h2 id="f-h">Add expense</h2>
-  <div class="fgrid" style="margin-top:14px">
-   <div class="full"><label id="f-l-who">Paid by</label><div class="who" id="f-who"></div></div>
-   <div><label for="f-amt" id="f-l-amt">Amount (₹)</label><input id="f-amt" inputmode="numeric" autocomplete="off" placeholder="50,000"><div class="hint" id="f-amt-h"></div></div>
-   <div><label for="f-date" id="f-l-date">Date</label><input id="f-date" type="date"></div>
-   <div><label for="f-cat" id="f-l-cat">Category</label><select id="f-cat"></select></div>
-   <div><label for="f-sub" id="f-l-sub">Subcategory</label><select id="f-sub"></select></div>
-   <div class="full"><label for="f-note" id="f-l-note">Note</label><input id="f-note" maxlength="200" autocomplete="off"></div>
+  <div class="sbody">
+   <label for="f-amt" class="flbl" id="f-l-amt"></label>
+   <div class="amtbox"><span>₹</span><input id="f-amt" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="0"></div>
+   <div class="words" id="f-words"></div>
+   <div class="hint" id="f-amt-h"></div>
+   <div class="flbl" id="f-l-who"></div><div class="who" id="f-who"></div>
+   <div class="flbl" id="f-l-cat"></div><div class="pick" id="f-cat"></div>
+   <div id="f-subwrap" hidden><div class="flbl" id="f-l-sub"></div><div class="pick" id="f-sub"></div></div>
+   <div class="flbl" id="f-l-date"></div>
+   <div class="daterow"><button type="button" class="pk" data-day="0"></button><button type="button" class="pk" data-day="1"></button><input id="f-date" type="date" aria-labelledby="f-l-date"></div>
+   <label for="f-note" class="flbl" id="f-l-note"></label><input id="f-note" maxlength="200" autocomplete="off">
+   <div class="delzone" id="f-delzone" hidden></div>
   </div>
-  <div class="err" id="f-err"></div>
-  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px">
-   <button type="button" class="ghost" id="f-cancel">Cancel</button>
-   <button type="submit" class="btn" id="f-save">Save</button>
-  </div>
+  <div class="sfoot"><div class="err" id="f-err" role="alert"></div><div class="btns"><button type="button" class="ghost" id="f-cancel"></button><button type="submit" class="btn lg" id="f-save"></button></div></div>
  </form>
 </div></div>
 
+<!-- Family transfer form -->
 <div class="sheet" id="dsheet" hidden><div class="in" role="dialog" aria-modal="true" aria-labelledby="d-h">
+ <div class="shead"><h2 id="d-h"></h2><button type="button" class="x" id="d-x" aria-label="Close">×</button></div>
  <form id="dform" novalidate>
-  <h2 id="d-h">Money given</h2>
-  <div class="fgrid" style="margin-top:14px">
-   <div class="full"><label id="d-l-kind">Type</label><div class="seg" id="d-kind"><button type="button" data-kind="loan"></button><button type="button" data-kind="repay"></button></div></div>
-   <div class="full"><label id="d-l-gave">Gave money</label><div class="who" id="d-gave"></div></div>
-   <div class="full"><label id="d-l-got">Received</label><div class="who" id="d-got"></div></div>
-   <div><label for="d-amt" id="d-l-amt">Amount (₹)</label><input id="d-amt" inputmode="numeric" autocomplete="off" placeholder="8,50,000"><div class="hint" id="d-full"></div></div>
-   <div><label for="d-date" id="d-l-date">Date</label><input id="d-date" type="date"></div>
-   <div class="full"><label for="d-note" id="d-l-note">Note</label><input id="d-note" maxlength="200" autocomplete="off"></div>
+  <div class="sbody">
+   <div class="flbl" id="d-l-kind"></div>
+   <div class="kseg" id="d-kind"><button type="button" data-kind="loan"></button><button type="button" data-kind="repay"></button></div>
+   <div class="flbl" id="d-l-gave"></div><div class="who" id="d-gave"></div>
+   <div class="arrow" aria-hidden="true">↓</div>
+   <div class="flbl" id="d-l-got" style="margin-top:4px"></div><div class="who" id="d-got"></div>
+   <div id="d-full"></div>
+   <label for="d-amt" class="flbl" id="d-l-amt"></label>
+   <div class="amtbox"><span>₹</span><input id="d-amt" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="0"></div>
+   <div class="words" id="d-words"></div>
+   <div class="hint" id="d-hint"></div>
+   <div class="flbl" id="d-l-date"></div>
+   <div class="daterow"><button type="button" class="pk" data-dday="0"></button><button type="button" class="pk" data-dday="1"></button><input id="d-date" type="date" aria-labelledby="d-l-date"></div>
+   <label for="d-note" class="flbl" id="d-l-note"></label><input id="d-note" maxlength="200" autocomplete="off">
+   <div class="delzone" id="d-delzone" hidden></div>
   </div>
-  <div class="hint" id="d-hint"></div>
-  <div class="err" id="d-err"></div>
-  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px">
-   <button type="button" class="ghost" id="d-cancel">Cancel</button>
-   <button type="submit" class="btn" id="d-save">Save</button>
-  </div>
+  <div class="sfoot"><div class="err" id="d-err" role="alert"></div><div class="btns"><button type="button" class="ghost" id="d-cancel"></button><button type="submit" class="btn lg" id="d-save"></button></div></div>
  </form>
 </div></div>
 
+<!-- Sign in -->
 <div class="sheet" id="lsheet" hidden><div class="in" role="dialog" aria-modal="true" aria-labelledby="l-h">
+ <div class="shead"><h2 id="l-h"></h2><div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="ta">தமிழ்</button></div></div>
  <form id="lform" novalidate>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-   <h2 id="l-h" style="margin:0">Sign in</h2>
-   <div class="seg" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="ta">தமிழ்</button></div>
+  <div class="sbody">
+   <p class="hint" id="l-p" style="font-size:16px"></p>
+   <div class="who" id="l-who"></div>
+   <label for="l-pin" class="flbl" id="l-l-pin"></label>
+   <input id="l-pin" type="password" inputmode="numeric" autocomplete="current-password" style="font-size:24px;letter-spacing:.3em;min-height:58px">
   </div>
-  <p class="lede" id="l-p"></p>
-  <div class="who" id="l-who" style="margin-top:14px"></div>
-  <div style="margin-top:14px"><label for="l-pin" id="l-l-pin">PIN</label><input id="l-pin" type="password" inputmode="numeric" autocomplete="current-password"></div>
-  <div class="err" id="l-err"></div>
-  <div style="display:flex;justify-content:flex-end;margin-top:6px"><button type="submit" class="btn" id="l-go">Sign in</button></div>
+  <div class="sfoot"><div class="err" id="l-err" role="alert"></div><div class="btns"><button type="submit" class="btn lg" id="l-go"></button></div></div>
  </form>
 </div></div>
 
 <script>
 {
 const T={
- en:{title:'House Fund',lede:'Contributions for our new home, shared by Vignesh, Appa and Gowtham',add:'+ Add expense',addH:'Add expense',editH:'Edit expense',spentOf:(a)=>`spent of ${a} pledged`,pledged:'Pledged',paid:'Paid',rem:'Yet to contribute',over:'Paid beyond pledge',paidLeg:'Paid',remLeg:'Yet to contribute',who:'Paid by',amt:'Amount (₹)',date:'Date',cat:'Category',sub:'Subcategory',note:'Note',save:'Save',cancel:'Cancel',edit:'Edit',del:'Delete',confirm:'Delete?',yes:'Yes',no:'No',tExp:'Expenses',tCat:'Categories',tPl:'Pledges',all:'Everyone',allCats:'All categories',empty:'No expenses yet. Add the first one with the button above.',emptyF:'No expenses match these filters.',total:'Total',entries:'entries',spentBy:'Spent by category',manage:'Manage categories',addCat:'Add category',addSub:'Add',nameEn:'Name in English',nameTa:'Name in Tamil',inUse:'Used by expenses, cannot remove',loading:'Loading shared data…',slow:'Cannot reach the saved data yet. Check your connection; figures may be out of date.',nodb:'Open this page inside Claude (signed in) to see and save the family data.',ro:'You can view everything here. To add or change entries, ask Vignesh to share this page with you as an Editor.',nocfg:'The fund is not set up yet.',errSave:'Could not save. Please try again.',errAmt:'Enter an amount above zero.',errCat:'Choose a category and subcategory.',errWho:'Choose who paid.',afterRem:(r)=>`Remaining after this: ${r}`,overW:(r)=>`This goes ${r} beyond the pledge.`,plIntro:'Agreed contribution for each person. Change an amount if the agreement changes.',part:'Part',amtS:'Amount',saveP:'Save pledges',saved:'Saved',addPart:'Add part',date0:'Date',quota:'Storage is full. Remove old entries first.',tDebt:'Money owed',debtIntro:'Money given between the three of you. The giver’s overall amount goes down and the receiver’s goes up by the same amount, so the family total stays the same.',overall:'Overall amount',recvFrom:'Received from',gaveTo:'Given to',tAct:'Activity',repayBtn:'Repay',repayH:'Record repayment',payFull:'Pay full amount',overRepay:(r)=>`This is ${r} more than what is owed.`,partHint:'Enter a smaller amount for a part payment.',actIntro:'Every change made in this app, with who made it and when.',noAct:'No activity yet.',more:'Show more',time:'Time',person:'Person',action:'Action',someone:'Someone',whoAreYou:'Who is using this device?',whoHint:'Every change you make is saved in the activity log with your name and the time.',youAre:'You:',change:'Change',signIn:'Sign in',signHint:'Choose your name and enter your PIN.',pin:'PIN',badLogin:'Wrong name or PIN.',locked:'Too many wrong tries. Wait 5 minutes and try again.',pinNotSet:'PIN for this person is not set up yet. Ask Vignesh.',signOut:'Sign out',busy:'Someone else is saving right now. Please try again.',offline:'Cannot reach the server. Check your internet connection.',
-  A:{'exp.add':'Added expense','exp.edit':'Edited expense','exp.del':'Deleted expense','debt.add':'Recorded money given','debt.repay':'Recorded repayment','debt.edit':'Edited money given','debt.del':'Deleted money given','cat.add':'Added category','cat.del':'Removed category','sub.add':'Added subcategory','sub.del':'Removed subcategory','pledge':'Updated pledges'},addDebt:'+ Record money given',debtH:'Money given',editDebt:'Edit entry',gave:'Gave money',got:'Received',kind:'Type',loan:'Loan',repay:'Repayment',owes:(a,b)=>`${a} owes ${b}`,owesL:'Owes',owedL:'Owed by',settled:'All settled. Nobody owes anyone.',history:'History',noDebt:'No money given between you yet.',errSame:'Choose two different people.',after:'After this:',from:'From',to:'To'},
- ta:{title:'வீட்டு நிதி',lede:'புதிய வீட்டுக்கான பங்களிப்புகள்: விக்னேஷ், அப்பா, கௌதம்',add:'+ செலவு சேர்',addH:'செலவு சேர்',editH:'செலவைத் திருத்து',spentOf:(a)=>`செலவு; மொத்த உறுதி ${a}`,pledged:'உறுதியளித்தது',paid:'செலுத்தியது',rem:'இன்னும் செலுத்த வேண்டியது',over:'உறுதிக்கு மேல் செலுத்தியது',paidLeg:'செலுத்தியது',remLeg:'செலுத்த வேண்டியது',who:'செலுத்தியவர்',amt:'தொகை (₹)',date:'தேதி',cat:'வகை',sub:'உட்பிரிவு',note:'குறிப்பு',save:'சேமி',cancel:'ரத்து',edit:'திருத்து',del:'நீக்கு',confirm:'நீக்கவா?',yes:'ஆம்',no:'வேண்டாம்',tExp:'செலவுகள்',tCat:'வகைகள்',tPl:'உறுதிகள்',all:'அனைவரும்',allCats:'அனைத்து வகைகள்',empty:'இன்னும் செலவுகள் இல்லை. மேலே உள்ள பொத்தானில் முதல் செலவைச் சேர்க்கவும்.',emptyF:'இந்த வடிகட்டிகளுக்குச் செலவுகள் இல்லை.',total:'மொத்தம்',entries:'பதிவுகள்',spentBy:'வகை வாரியாகச் செலவு',manage:'வகைகளை நிர்வகி',addCat:'வகை சேர்',addSub:'சேர்',nameEn:'ஆங்கிலப் பெயர்',nameTa:'தமிழ்ப் பெயர்',inUse:'செலவுகளில் பயன்பாட்டில் உள்ளது, நீக்க முடியாது',loading:'பகிரப்பட்ட தரவு ஏற்றப்படுகிறது…',slow:'சேமித்த தரவை அணுக முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்.',nodb:'குடும்பத் தரவைப் பார்க்க இந்தப் பக்கத்தை Claude-இல் (உள்நுழைந்து) திறக்கவும்.',ro:'நீங்கள் பார்க்க மட்டுமே முடியும். சேர்க்க அல்லது மாற்ற, விக்னேஷிடம் Editor அணுகல் கேளுங்கள்.',nocfg:'நிதி இன்னும் அமைக்கப்படவில்லை.',errSave:'சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.',errAmt:'பூஜ்ஜியத்தை விட அதிகமான தொகையை உள்ளிடவும்.',errCat:'வகை மற்றும் உட்பிரிவைத் தேர்ந்தெடுக்கவும்.',errWho:'செலுத்தியவரைத் தேர்ந்தெடுக்கவும்.',afterRem:(r)=>`இதற்குப் பிறகு மீதம்: ${r}`,overW:(r)=>`இது உறுதியை விட ${r} அதிகம்.`,plIntro:'ஒவ்வொருவரும் ஒப்புக்கொண்ட பங்களிப்பு. ஒப்பந்தம் மாறினால் தொகையை மாற்றவும்.',part:'பகுதி',amtS:'தொகை',saveP:'உறுதிகளைச் சேமி',saved:'சேமிக்கப்பட்டது',addPart:'பகுதி சேர்',date0:'தேதி',quota:'சேமிப்பகம் நிரம்பியது.',tDebt:'கடன் கணக்கு',debtIntro:'நம் மூவருக்குள் கொடுத்த பணம். கொடுத்தவரின் மொத்தத் தொகை குறையும்; பெற்றவரின் தொகை அதே அளவு கூடும். குடும்ப மொத்தம் மாறாது.',overall:'மொத்தத் தொகை',recvFrom:'பெற்றது',gaveTo:'கொடுத்தது',tAct:'செயல்பாடு',repayBtn:'திருப்பிச் செலுத்து',repayH:'திருப்பிச் செலுத்தலைப் பதிவு செய்',payFull:'முழுத் தொகையையும் செலுத்து',overRepay:(r)=>`இது கடனை விட ${r} அதிகம்.`,partHint:'பகுதியாகச் செலுத்த குறைந்த தொகையை உள்ளிடவும்.',actIntro:'இந்தச் செயலியில் செய்யப்பட்ட ஒவ்வொரு மாற்றமும், யார் எப்போது செய்தார் என்பதுடன்.',noAct:'இன்னும் செயல்பாடு இல்லை.',more:'மேலும் காட்டு',time:'நேரம்',person:'நபர்',action:'செயல்',someone:'ஒருவர்',whoAreYou:'இந்தச் சாதனத்தைப் பயன்படுத்துபவர் யார்?',whoHint:'நீங்கள் செய்யும் ஒவ்வொரு மாற்றமும் உங்கள் பெயர் மற்றும் நேரத்துடன் பதிவாகும்.',youAre:'நீங்கள்:',change:'மாற்று',signIn:'உள்நுழை',signHint:'உங்கள் பெயரைத் தேர்ந்தெடுத்து PIN-ஐ உள்ளிடவும்.',pin:'PIN',badLogin:'பெயர் அல்லது PIN தவறு.',locked:'பல முறை தவறாக முயன்றீர்கள். 5 நிமிடம் கழித்து முயலவும்.',pinNotSet:'இவருக்கான PIN இன்னும் அமைக்கப்படவில்லை. விக்னேஷிடம் கேளுங்கள்.',signOut:'வெளியேறு',busy:'வேறொருவர் இப்போது சேமிக்கிறார். மீண்டும் முயலவும்.',offline:'சர்வரை அணுக முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.',
-  A:{'exp.add':'செலவு சேர்த்தார்','exp.edit':'செலவைத் திருத்தினார்','exp.del':'செலவை நீக்கினார்','debt.add':'கொடுத்த பணம் பதிவு செய்தார்','debt.repay':'திருப்பிச் செலுத்தலைப் பதிவு செய்தார்','debt.edit':'கொடுத்த பணப் பதிவைத் திருத்தினார்','debt.del':'கொடுத்த பணப் பதிவை நீக்கினார்','cat.add':'வகை சேர்த்தார்','cat.del':'வகையை நீக்கினார்','sub.add':'உட்பிரிவு சேர்த்தார்','sub.del':'உட்பிரிவை நீக்கினார்','pledge':'உறுதிகளைப் புதுப்பித்தார்'},addDebt:'+ கொடுத்த பணம் பதிவு',debtH:'கொடுத்த பணம்',editDebt:'பதிவைத் திருத்து',gave:'பணம் கொடுத்தவர்',got:'பெற்றவர்',kind:'வகை',loan:'கடன்',repay:'திருப்பிச் செலுத்தல்',owes:(a,b)=>`${a}, ${b} அவர்களுக்குத் தர வேண்டும்`,owesL:'தர வேண்டியது',owedL:'பெற வேண்டியது',settled:'அனைத்தும் சரி. யாரும் யாருக்கும் கடன் இல்லை.',history:'வரலாறு',noDebt:'இன்னும் பதிவுகள் இல்லை.',errSame:'இருவேறு நபர்களைத் தேர்ந்தெடுக்கவும்.',after:'இதற்குப் பிறகு:',from:'கொடுத்தவர்',to:'பெற்றவர்'}
+ en:{title:'House Fund',lede:'Our family contributions for the new home',add:'+ Add expense',addH:'Add expense',editH:'Change expense',spentOf:a=>`spent of ${a} planned`,pledged:'Agreed share',paid:'Paid so far',rem:'Remaining share',over:'Contributed extra',remLeg:'Remaining',details:'Details',who:'Who paid?',amt:'How much?',date:'When?',today:'Today',yesterday:'Yesterday',cat:'For what?',sub:'Which one?',note:'Note (optional)',save:'Save',cancel:'Cancel',close:'Close',del:'Delete',delExp:'Delete this expense',delTr:'Delete this entry',confirm:'Delete for sure?',yes:'Yes, delete',no:'No',tExp:'Expenses',tCat:'Categories',tPl:'Shares',tDebt:'Family transfers',tAct:'Activity',tSum:'Summary',myRem:'Your remaining share',myOver:'You contributed extra',seeSum:'See summary',all:'Everyone',allCats:'All categories',empty:'No expenses yet. Tap “+ Add expense” to add the first one.',emptyF:'No expenses for this choice.',total:'Total',entries:'entries',tapHint:'Tap an entry to change or delete it.',spentBy:'Spent by category',manage:'Manage categories',addCat:'Add category',addSub:'Add',nameEn:'Name in English',nameTa:'Name in Tamil',inUse:'This is used by an expense, so it cannot be removed.',loading:'Loading…',errSave:'Could not save. Please try again.',errAmt:'Please enter the amount.',errCat:'Please choose what the expense is for.',errWho:'Please choose who paid.',afterRem:r=>`Remaining share after this: ${r}`,overW:r=>`This is ${r} more than the remaining share.`,plIntro:'The share each person agreed to give. Change it here if the agreement changes.',amtS:'Amount',saveP:'Save shares',saved:'Saved',addPart:'Add part',date0:'Date',
+  debtIntro:'Money given within the family. The giver’s share goes down and the receiver’s share goes up by the same amount, so the family total stays the same.',overall:'Share after transfers',recvFrom:'Received from',gaveTo:'Given to',settle:'Give back',settleH:'Give back',payFull:a=>`Give back full ${a}`,partHint:'You can also give back only a part.',overRepay:r=>`This is ${r} more than the balance.`,toSettle:'Balance to settle',balanced:'All balanced within the family.',noDebt:'No family transfers yet.',history:'History',addDebt:'+ Record family transfer',debtH:'Family transfer',editDebt:'Change entry',gave:'Given by',got:'Given to',kind:'What happened?',loan:'Gave money',repay:'Gave back',errSame:'Please choose two different people.',after:'After this:',nowBal:'Balance now',
+  actIntro:'Every change in this app, with who made it and when.',noAct:'No activity yet.',more:'Show more',someone:'Someone',youAre:'Signed in as',signIn:'Sign in',signHint:'Tap your name and enter your PIN.',pin:'Your PIN',badLogin:'Name or PIN is not correct.',locked:'Too many wrong tries. Please wait 5 minutes.',pinNotSet:'PIN for this person is not set up yet. Ask Vignesh.',signOut:'Sign out',busy:'Someone else is saving right now. Please try again.',offline:'No internet connection. Please check and try again.',savedT:a=>`Saved ${a}`,deletedT:'Deleted',
+  A:{'exp.add':'Added an expense','exp.edit':'Changed an expense','exp.del':'Deleted an expense','debt.add':'Recorded a family transfer','debt.repay':'Recorded giving back','debt.edit':'Changed a family transfer','debt.del':'Deleted a family transfer','cat.add':'Added a category','cat.del':'Removed a category','sub.add':'Added a sub-category','sub.del':'Removed a sub-category','pledge':'Changed shares'}},
+ ta:{title:'வீட்டு நிதி',lede:'புதிய வீட்டுக்கான நம் குடும்பப் பங்களிப்புகள்',add:'+ செலவு சேர்',addH:'செலவு சேர்',editH:'செலவை மாற்று',spentOf:a=>`செலவு · மொத்தத் திட்டம் ${a}`,pledged:'ஒப்புக்கொண்ட பங்கு',paid:'இதுவரை செலுத்தியது',rem:'மீதமுள்ள பங்கு',over:'கூடுதலாகக் கொடுத்தது',remLeg:'மீதம்',details:'விவரங்கள்',who:'யார் செலுத்தினார்?',amt:'எவ்வளவு?',date:'எப்போது?',today:'இன்று',yesterday:'நேற்று',cat:'எதற்காக?',sub:'எது?',note:'குறிப்பு (விருப்பம்)',save:'சேமி',cancel:'ரத்து',close:'மூடு',del:'நீக்கு',delExp:'இந்தச் செலவை நீக்கு',delTr:'இந்தப் பதிவை நீக்கு',confirm:'உறுதியாக நீக்கவா?',yes:'ஆம், நீக்கு',no:'வேண்டாம்',tExp:'செலவுகள்',tCat:'வகைகள்',tPl:'பங்குகள்',tDebt:'குடும்பப் பரிமாற்றம்',tAct:'செயல்பாடு',tSum:'சுருக்கம்',myRem:'உங்கள் மீதமுள்ள பங்கு',myOver:'நீங்கள் கூடுதலாகக் கொடுத்தது',seeSum:'சுருக்கத்தைப் பார்',all:'அனைவரும்',allCats:'அனைத்து வகைகள்',empty:'இன்னும் செலவுகள் இல்லை. முதல் செலவைச் சேர்க்க “+ செலவு சேர்” பொத்தானைத் தொடவும்.',emptyF:'இந்தத் தேர்வுக்குச் செலவுகள் இல்லை.',total:'மொத்தம்',entries:'பதிவுகள்',tapHint:'மாற்ற அல்லது நீக்க, பதிவைத் தொடவும்.',spentBy:'வகை வாரியாகச் செலவு',manage:'வகைகளை நிர்வகி',addCat:'வகை சேர்',addSub:'சேர்',nameEn:'ஆங்கிலப் பெயர்',nameTa:'தமிழ்ப் பெயர்',inUse:'இது ஒரு செலவில் பயன்பாட்டில் உள்ளது, நீக்க முடியாது.',loading:'ஏற்றப்படுகிறது…',errSave:'சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.',errAmt:'தொகையை உள்ளிடவும்.',errCat:'செலவு எதற்காக என்று தேர்ந்தெடுக்கவும்.',errWho:'யார் செலுத்தினார் என்று தேர்ந்தெடுக்கவும்.',afterRem:r=>`இதற்குப் பிறகு மீதமுள்ள பங்கு: ${r}`,overW:r=>`இது மீதமுள்ள பங்கை விட ${r} அதிகம்.`,plIntro:'ஒவ்வொருவரும் கொடுக்க ஒப்புக்கொண்ட பங்கு. ஒப்பந்தம் மாறினால் இங்கே மாற்றவும்.',amtS:'தொகை',saveP:'பங்குகளைச் சேமி',saved:'சேமிக்கப்பட்டது',addPart:'பகுதி சேர்',date0:'தேதி',
+  debtIntro:'குடும்பத்துக்குள் ஒருவருக்கொருவர் கொடுத்த பணம். கொடுத்தவரின் பங்கு குறையும், பெற்றவரின் பங்கு அதே அளவு கூடும். குடும்ப மொத்தம் மாறாது.',overall:'பரிமாற்றத்துக்குப் பின் பங்கு',recvFrom:'பெற்றது:',gaveTo:'கொடுத்தது:',settle:'திருப்பிக் கொடு',settleH:'திருப்பிக் கொடு',payFull:a=>`முழுத் தொகை ${a} திருப்பிக் கொடு`,partHint:'ஒரு பகுதியை மட்டும் திருப்பிக் கொடுக்கலாம்.',overRepay:r=>`இது இருப்பை விட ${r} அதிகம்.`,toSettle:'சரிசெய்ய வேண்டிய இருப்பு',balanced:'குடும்பத்துக்குள் அனைத்தும் சமமாக உள்ளது.',noDebt:'இன்னும் குடும்பப் பரிமாற்றங்கள் இல்லை.',history:'வரலாறு',addDebt:'+ குடும்பப் பரிமாற்றம் பதிவு',debtH:'குடும்பப் பரிமாற்றம்',editDebt:'பதிவை மாற்று',gave:'கொடுத்தவர்',got:'பெற்றவர்',kind:'என்ன நடந்தது?',loan:'பணம் கொடுத்தார்',repay:'திருப்பிக் கொடுத்தார்',errSame:'இருவேறு நபர்களைத் தேர்ந்தெடுக்கவும்.',after:'இதற்குப் பிறகு:',nowBal:'இப்போதைய இருப்பு',
+  actIntro:'இந்தச் செயலியில் செய்யப்பட்ட ஒவ்வொரு மாற்றமும், யார் எப்போது செய்தார் என்பதுடன்.',noAct:'இன்னும் செயல்பாடு இல்லை.',more:'மேலும் காட்டு',someone:'ஒருவர்',youAre:'உள்நுழைந்தவர்',signIn:'உள்நுழை',signHint:'உங்கள் பெயரைத் தொட்டு, PIN-ஐ உள்ளிடவும்.',pin:'உங்கள் PIN',badLogin:'பெயர் அல்லது PIN சரியில்லை.',locked:'பல முறை தவறாக முயன்றீர்கள். 5 நிமிடம் காத்திருக்கவும்.',pinNotSet:'இவருக்கான PIN இன்னும் அமைக்கப்படவில்லை. விக்னேஷிடம் கேளுங்கள்.',signOut:'வெளியேறு',busy:'வேறொருவர் இப்போது சேமிக்கிறார். மீண்டும் முயலவும்.',offline:'இணைய இணைப்பு இல்லை. சரிபார்த்து மீண்டும் முயலவும்.',savedT:a=>`${a} சேமிக்கப்பட்டது`,deletedT:'நீக்கப்பட்டது',
+  A:{'exp.add':'செலவு சேர்த்தார்','exp.edit':'செலவை மாற்றினார்','exp.del':'செலவை நீக்கினார்','debt.add':'குடும்பப் பரிமாற்றம் பதிவு செய்தார்','debt.repay':'திருப்பிக் கொடுத்ததைப் பதிவு செய்தார்','debt.edit':'பரிமாற்றத்தை மாற்றினார்','debt.del':'பரிமாற்றத்தை நீக்கினார்','cat.add':'வகை சேர்த்தார்','cat.del':'வகையை நீக்கினார்','sub.add':'உட்பிரிவு சேர்த்தார்','sub.del':'உட்பிரிவை நீக்கினார்','pledge':'பங்குகளை மாற்றினார்'}}
 };
-let lang='en';try{lang=localStorage.getItem('hf-lang')||'en'}catch(e){}
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let lang=ls.get('hf-lang')||'en';
 const t=k=>T[lang][k];
 const COLS=['var(--m1)','var(--m2)','var(--m3)'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const nm=o=>esc(o?(lang==='ta'&&o.ta?o.ta:o.en):'');
-let db=null,canWrite=false,cfg=null,cfgLoaded=false,exps=[],expLoaded=false,tab='exp',fMem='',fCat='',editing=null,pendingDel=null,formWho='';
-let debts=[],debtLoaded=false,dEditing=null,dGave='',dGot='',dKind='loan',pendingDDel=null;
-const TABS=['exp','cat','debt','pl','act'];
-let auth=null;try{auth=JSON.parse(localStorage.getItem('hf-auth')||'null')}catch(e){}
-let me=auth?.member||'',loginMembers=[],loginWho='';
-let audits=[],olderAudits=[],auditOlder=null,auditLoaded=false,actLimit=100,fAct='';
-const needMe=()=>false;
+const parseAmt=v=>+String(v).replace(/[^\d.]/g,'')||0;
+const ymd=d=>d.toLocaleDateString('en-CA');
+const today=()=>ymd(new Date()),yday=()=>ymd(new Date(Date.now()-864e5));
+const fmtD=d=>d?new Date(d+'T00:00').toLocaleDateString(lang==='ta'?'ta-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+const fmtM=d=>d?new Date(d+'T00:00').toLocaleDateString(lang==='ta'?'ta-IN':'en-IN',{month:'long',year:'numeric'}):'';
+const fmtT=at=>new Date(at).toLocaleString(lang==='ta'?'ta-IN':'en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+function inWords(n){n=Math.round(n);if(!n)return'';const U=lang==='ta'?['கோடி','லட்சம்','ஆயிரம்']:['crore','lakh','thousand'];
+ const cr=Math.floor(n/1e7),l=Math.floor(n%1e7/1e5),th=Math.floor(n%1e5/1e3),r=n%1e3,p=[];
+ if(cr)p.push(cr+' '+U[0]);if(l)p.push(l+' '+U[1]);if(th)p.push(th+' '+U[2]);if(r)p.push(String(r));return '₹ '+p.join(' ')}
+
+let auth=null;try{auth=JSON.parse(ls.get('hf-auth')||'null')}catch(e){}
+let me=auth?.member||'',loginMembers=[],loginWho=ls.get('hf-last')||'';
+let cfg=null,exps=[],debts=[],audits=[],olderAudits=[],auditOlder=null,loaded=false;
+let tab='exp',fMem='',fCat='',actLimit=60,fAct='',openCards=new Set();
+let editing=null,formWho='',fCatSel='',fSubSel='',fDelArm=false;
+let dEditing=null,dGave='',dGot='',dKind='loan',dDelArm=false;
+
+const pledgeOf=m=>(m.parts||[]).reduce((s,p)=>s+(+p.amount||0),0);
+const adjOf=id=>debts.reduce((s,d)=>s+(d.to===id?(+d.amount||0):0)-(d.from===id?(+d.amount||0):0),0);
+const overallOf=m=>pledgeOf(m)+adjOf(m.id);
+const paidOf=id=>exps.filter(e=>e.member===id).reduce((s,e)=>s+(+e.amount||0),0);
+const catById=id=>(cfg?.categories||[]).find(c=>c.id===id);
+const subById=(c,id)=>(c?.subs||[]).find(s=>s.id===id);
+const memIdx=id=>Math.max(0,(cfg?.members||loginMembers).findIndex(m=>m.id===id));
+const memById=id=>(cfg?.members||[]).find(m=>m.id===id);
+const dotName=id=>{const m=memById(id);return `<span style="white-space:nowrap"><span class="dot" style="--c:${COLS[memIdx(id)%3]}"></span><b>${nm(m)||esc(id)}</b></span>`};
+function netPairs(list){const ms=cfg?.members||[],out=[];
+ for(let i=0;i<ms.length;i++)for(let j=i+1;j<ms.length;j++){const a=ms[i].id,b=ms[j].id;let bal=0;
+  (list||debts).forEach(d=>{const v=+d.amount||0;if(d.from===a&&d.to===b)bal+=v;else if(d.from===b&&d.to===a)bal-=v});
+  if(Math.round(bal))out.push(bal>0?{debtor:b,creditor:a,amt:bal}:{debtor:a,creditor:b,amt:-bal})}
+ return out}
+
+function status(msg){const s=$('status');s.hidden=!msg;s.textContent=msg||''}
+let toastTimer;function toast(msg){const el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2600)}
+
+/* ---------- server ---------- */
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 const ERR={bad_login:'badLogin',locked:'locked',pin_not_set:'pinNotSet',busy:'busy',in_use:'inUse',offline:'offline'};
 const errMsg=e=>t(ERR[e?.code]||'errSave');
@@ -256,92 +353,89 @@ async function api(method,path,body,cred){const c=cred||auth||{};let r;
  if(r.status===401&&!cred){signOut();throw {code:'bad_login'}}
  if(!r.ok)throw {code:j.error||'error'};return j}
 function applyState(s){cfg=s.config;exps=s.expenses||[];debts=s.debts||[];
- const ids=new Set((s.audit||[]).map(a=>a.at+a.by+a.kind));audits=(s.audit||[]).concat(olderAudits.filter(a=>!ids.has(a.at+a.by+a.kind)));
- if(!olderAudits.length)auditOlder=s.auditOlder;
- cfgLoaded=expLoaded=debtLoaded=auditLoaded=true;canWrite=true;status('');render()}
+ const key=a=>a.at+'|'+a.by+'|'+a.kind,ids=new Set((s.audit||[]).map(key));
+ audits=(s.audit||[]).concat(olderAudits.filter(a=>!ids.has(key(a))));
+ if(!olderAudits.length)auditOlder=s.auditOlder;loaded=true;status('');render()}
 async function load(){if(!auth)return;try{applyState(await api('GET','state'))}catch(e){if(e.code!=='bad_login')status(errMsg(e))}}
-function signOut(){auth=null;me='';try{localStorage.removeItem('hf-auth')}catch(e){}cfg=null;exps=[];debts=[];audits=[];olderAudits=[];canWrite=false;render();openLogin()}
+
+/* ---------- sign in ---------- */
+function signOut(){auth=null;me='';ls.set('hf-auth',null);cfg=null;exps=[];debts=[];audits=[];olderAudits=[];render();openLogin()}
 async function openLogin(){$('lsheet').hidden=false;drawLogin();
  if(!loginMembers.length){try{loginMembers=(await api('GET','members',null,{})).members;drawLogin()}catch(e){$('l-err').textContent=errMsg(e)}}}
 function drawLogin(){$('l-h').textContent=t('signIn');$('l-p').textContent=t('signHint');$('l-l-pin').textContent=t('pin');$('l-go').textContent=t('signIn');
- document.querySelectorAll('#lform [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ document.querySelectorAll('#lsheet [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  $('l-who').innerHTML=loginMembers.map((m,i)=>`<button type="button" style="--c:${COLS[i%3]}" aria-pressed="${loginWho===m.id}" data-lwho="${esc(m.id)}">${nm(m)}</button>`).join('')}
-$('lform').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
+$('lsheet').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
  if(b.dataset.lwho){loginWho=b.dataset.lwho;drawLogin();$('l-pin').focus()}
- else if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem('hf-lang',lang)}catch(e){}applyLang();drawLogin()}};
+ else if(b.dataset.lang){setLang(b.dataset.lang);drawLogin()}};
 let logging=false;
 $('lform').onsubmit=async ev=>{ev.preventDefault();if(logging)return;const pin=$('l-pin').value.trim(),err=$('l-err');
  if(!loginWho)return err.textContent=t('errWho');if(!pin)return err.textContent=t('badLogin');
  logging=true;$('l-go').disabled=true;err.textContent='';
- try{const cred={member:loginWho,pin};await api('POST','login',{},cred);auth=cred;me=loginWho;try{localStorage.setItem('hf-auth',JSON.stringify(cred))}catch(e){}
-  $('l-pin').value='';$('lsheet').hidden=true;status(t('loading'));await load()}
+ try{const cred={member:loginWho,pin};await api('POST','login',{},cred);auth=cred;me=loginWho;ls.set('hf-auth',JSON.stringify(cred));ls.set('hf-last',loginWho);
+  $('l-pin').value='';$('lsheet').hidden=true;status(t('loading'));render();await load()}
  catch(e){err.textContent=errMsg(e)}finally{logging=false;$('l-go').disabled=false}};
-const fmtD=d=>d?new Date(d+'T00:00').toLocaleDateString(lang==='ta'?'ta-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
-const fmtT=at=>new Date(at).toLocaleString(lang==='ta'?'ta-IN':'en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
-function netPairs(list){const ms=cfg?.members||[],out=[];
- for(let i=0;i<ms.length;i++)for(let j=i+1;j<ms.length;j++){const a=ms[i].id,b=ms[j].id;let bal=0;
-  (list||debts).forEach(d=>{const v=+d.amount||0;if(d.from===a&&d.to===b)bal+=v;else if(d.from===b&&d.to===a)bal-=v});
-  if(Math.round(bal))out.push(bal>0?{debtor:b,creditor:a,amt:bal}:{debtor:a,creditor:b,amt:-bal})}
- return out}
-const dotName=id=>{const m=memById(id);return `<span style="white-space:nowrap"><span class="dot" style="--c:${COLS[memIdx(id)%3]}"></span><b>${nm(m)||esc(id)}</b></span>`};
 
-const pledgeOf=m=>(m.parts||[]).reduce((s,p)=>s+(+p.amount||0),0);
-const adjOf=id=>debts.reduce((s,d)=>s+(d.to===id?(+d.amount||0):0)-(d.from===id?(+d.amount||0):0),0);
-const overallOf=m=>pledgeOf(m)+adjOf(m.id);
-const paidOf=id=>exps.filter(e=>e.member===id).reduce((s,e)=>s+(+e.amount||0),0);
-const catById=id=>(cfg?.categories||[]).find(c=>c.id===id);
-const subById=(c,id)=>(c?.subs||[]).find(s=>s.id===id);
-const memIdx=id=>Math.max(0,(cfg?.members||[]).findIndex(m=>m.id===id));
-const memById=id=>(cfg?.members||[]).find(m=>m.id===id);
-
-function status(msg){const s=$('status');s.hidden=!msg;s.textContent=msg||''}
-
+/* ---------- language ---------- */
+function setLang(l){lang=l;ls.set('hf-lang',l);applyLang()}
 function applyLang(){
  document.documentElement.lang=lang;document.documentElement.classList.toggle('ta',lang==='ta');
  $('l-en').setAttribute('aria-pressed',lang==='en');$('l-ta').setAttribute('aria-pressed',lang==='ta');
- $('t-title').textContent=t('title');$('t-lede').textContent=t('lede');
- $('addBtn').textContent=t('add');$('addBtn2').textContent=t('add');
- $('tab-exp').textContent=t('tExp');$('tab-cat').textContent=t('tCat');$('tab-debt').textContent=t('tDebt');$('tab-pl').textContent=t('tPl');$('tab-act').textContent=t('tAct');
- ['who','amt','date','cat','sub','note'].forEach(k=>$('f-l-'+k).textContent=t(k));
- $('f-cancel').textContent=t('cancel');$('f-save').textContent=t('save');
- render();
+ $('t-title').textContent=t('title');$('t-lede').textContent=t('lede');document.title=t('title');
+ [['exp','tExp'],['debt','tDebt'],['sum','tSum'],['cat','tCat'],['pl','tPl'],['act','tAct']].forEach(([k,v])=>$('tab-'+k).textContent=t(v));
+ ['f-x','d-x'].forEach(id=>$(id).setAttribute('aria-label',t('close')));
+ render();if(!$('sheet').hidden)drawForm();if(!$('dsheet').hidden)drawDebtForm();if(!$('lsheet').hidden)drawLogin();
 }
 
+/* ---------- main screen ---------- */
 function renderTop(){
  const ms=cfg?.members||[];
  const totP=ms.reduce((s,m)=>s+pledgeOf(m),0),totPaid=exps.reduce((s,e)=>s+(+e.amount||0),0);
  $('bigSpent').textContent=inr(totPaid);$('bigOf').textContent=t('spentOf')(inr(totP));
- $('fund').innerHTML=ms.map((m,i)=>{const p=Math.max(0,overallOf(m)),pd=paidOf(m.id);const w=totP?p/totP*100:0;return `<div class="seg2" style="--c:${COLS[i%3]};flex:${w} 1 0;min-width:24px" title="${nm(m)}"><i style="width:${p?Math.min(100,pd/p*100):0}%"></i></div>`}).join('');
+ $('fund').innerHTML=ms.map((m,i)=>{const p=Math.max(0,overallOf(m)),pd=paidOf(m.id),w=totP?p/totP*100:0;return `<div class="seg2" style="--c:${COLS[i%3]};flex:${w} 1 0;min-width:24px" title="${nm(m)}"><i style="width:${p?Math.min(100,pd/p*100):0}%"></i></div>`}).join('');
  $('legend').innerHTML=ms.map((m,i)=>`<em style="--c:${COLS[i%3]}">${nm(m)}</em>`).join('')+`<em class="h">${esc(t('remLeg'))}</em>`;
- const np=netPairs();
+ const np=netPairs(),wide=innerWidth>600;
  $('cards').innerHTML=ms.map((m,i)=>{const p0=pledgeOf(m),p=overallOf(m),pd=paidOf(m.id),r=p-pd;
   const adj=np.filter(q=>q.debtor===m.id).map(q=>`<span class="sm">${esc(t('recvFrom'))} ${nm(memById(q.creditor))}</span><span class="sm">+ ${inr(q.amt)}</span>`).join('')+
    np.filter(q=>q.creditor===m.id).map(q=>`<span class="sm">${esc(t('gaveTo'))} ${nm(memById(q.debtor))}</span><span class="sm">− ${inr(q.amt)}</span>`).join('');
   const parts=((m.parts||[]).length>1?(m.parts||[]).map(x=>`<span class="sm">${nm(x)}</span><span class="sm">${inr(+x.amount||0)}</span>`).join(''):'')+adj+
-   (adj?`<b style="border-top:1px solid var(--line);padding-top:4px">${esc(t('overall'))}</b><b style="border-top:1px solid var(--line);padding-top:4px;text-align:right;white-space:nowrap">${inr(p)}</b>`:'');
-  return `<div class="card" style="--c:${COLS[i%3]}"><h3>${nm(m)}</h3>
-  <div class="rem" style="${r<0?'color:var(--warn)':''}">${inr(Math.abs(r))}</div><div class="lbl">${esc(r<0?t('over'):t('rem'))}</div>
+   (adj?`<span class="tl">${esc(t('overall'))}</span><span class="tl">${inr(p)}</span>`:'');
+  const open=wide||openCards.has(m.id);
+  return `<div class="card" style="--c:${COLS[i%3]}"><div class="ch"><h3>${nm(m)}</h3><span class="lbl">${esc(r<0?t('over'):t('rem'))}</span></div>
+  <div class="rem" style="${r<0?'color:var(--ok)':''}">${inr(Math.abs(r))}</div>
   <div class="bar"><i style="width:${p?Math.min(100,pd/p*100):0}%"></i></div>
-  <div class="kv"><span>${esc(t('pledged'))}</span><span>${inr(p0)}</span>${parts}<span>${esc(t('paid'))}</span><span>${inr(pd)}</span></div></div>`}).join('');
+  <details class="dt" data-card="${esc(m.id)}"${open?' open':''}><summary>${esc(t('details'))}</summary>
+  <div class="kv"><span>${esc(t('pledged'))}</span><span>${inr(p0)}</span>${parts}<span>${esc(t('paid'))}</span><span>${inr(pd)}</span></div></details></div>`}).join('');
 }
+document.addEventListener('toggle',ev=>{const d=ev.target;if(d.dataset?.card&&innerWidth<=600){d.open?openCards.add(d.dataset.card):openCards.delete(d.dataset.card)}},true);
 
 function renderExp(){
- const el=$('pane-exp');
- if(!cfg){el.innerHTML='';return}
+ const el=$('pane-exp');if(!cfg){el.innerHTML='';return}
  const mOpts=`<option value="">${esc(t('all'))}</option>`+cfg.members.map(m=>`<option value="${esc(m.id)}"${fMem===m.id?' selected':''}>${nm(m)}</option>`).join('');
  const cOpts=`<option value="">${esc(t('allCats'))}</option>`+cfg.categories.map(c=>`<option value="${esc(c.id)}"${fCat===c.id?' selected':''}>${nm(c)}</option>`).join('');
  const list=exps.filter(e=>(!fMem||e.member===fMem)&&(!fCat||e.cat===fCat)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));
- const sum=list.reduce((s,e)=>s+(+e.amount||0),0);
- let body;
- if(!exps.length) body=`<div class="empty">${esc(expLoaded?t('empty'):t('loading'))}</div>`;
- else if(!list.length) body=`<div class="empty">${esc(t('emptyF'))}</div>`;
- else body=`<div class="scroll"><table class="stack"><thead><tr><th>${esc(t('date'))}</th><th>${esc(t('who'))}</th><th>${esc(t('cat'))}</th><th class="n">${esc(t('amtS'))}</th>${canWrite?'<th></th>':''}</tr></thead><tbody>`+
-  list.map(e=>{const c=catById(e.cat),s=subById(c,e.sub),m=memById(e.member);
-   const d=e.date?new Date(e.date+'T00:00').toLocaleDateString(lang==='ta'?'ta-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
-   const acts=!canWrite?'':pendingDel===e.id?`<td><div class="confirm">${esc(t('confirm'))}<button class="ghost" data-yes="${esc(e.id)}">${esc(t('yes'))}</button><button class="ghost" data-no="1">${esc(t('no'))}</button></div></td>`:`<td><div class="rowacts"><button class="ghost" data-edit="${esc(e.id)}">${esc(t('edit'))}</button><button class="ghost" data-del="${esc(e.id)}">${esc(t('del'))}</button></div></td>`;
-   return `<tr><td data-l="${esc(t('date'))}">${esc(d)}</td><td data-l="${esc(t('who'))}"><span><span class="dot" style="--c:${COLS[memIdx(e.member)%3]}"></span>${nm(m)||esc(e.member)}</span></td><td data-l="${esc(t('cat'))}"><span>${nm(c)||'—'} › ${nm(s)||'—'}${e.note?`<br><span class="sub">${esc(e.note)}</span>`:''}</span></td><td class="n" data-l="${esc(t('amtS'))}">${inr(+e.amount||0)}</td>${acts}</tr>`}).join('')+
-  `</tbody></table></div><div class="tot"><span>${esc(t('total'))} · ${list.length} ${esc(t('entries'))}</span><span>${inr(sum)}</span></div>`;
- el.innerHTML=`<div class="filters"><select id="fm" aria-label="${esc(t('who'))}">${mOpts}</select><select id="fc" aria-label="${esc(t('cat'))}">${cOpts}</select>${canWrite?`<button class="btn" id="addExp" style="margin-left:auto">${esc(t('add'))}</button>`:''}</div>`+body;
+ let body='';
+ if(!exps.length)body=`<div class="empty">${esc(loaded?t('empty'):t('loading'))}</div>`;
+ else if(!list.length)body=`<div class="empty">${esc(t('emptyF'))}</div>`;
+ else{let month=null;const mt={};list.forEach(e=>{const k=(e.date||'').slice(0,7);mt[k]=(mt[k]||0)+(+e.amount||0)});
+  body=`<p class="tap">${esc(t('tapHint'))}</p>`+list.map(e=>{const k=(e.date||'').slice(0,7),c=catById(e.cat),s=subById(c,e.sub);
+   const head=k!==month?(month=k,`<div class="mhead"><span>${esc(fmtM(e.date))||'—'}</span><span>${inr(mt[k])}</span></div>`):'';
+   return head+`<button class="item" data-edit="${esc(e.id)}"><span class="m"><b>${nm(s)||'—'}</b><span class="meta">${nm(c)}</span><span class="meta"><span class="dot" style="--c:${COLS[memIdx(e.member)%3]}"></span>${nm(memById(e.member))} · ${esc(fmtD(e.date))}</span>${e.note?`<span class="nt">${esc(e.note)}</span>`:''}</span><span class="amt">${inr(+e.amount||0)}</span></button>`}).join('')+
+   `<div class="tot"><span>${esc(t('total'))} · ${list.length} ${esc(t('entries'))}</span><span>${inr(list.reduce((s,e)=>s+(+e.amount||0),0))}</span></div>`}
+ const mm=memById(me),mr=mm?overallOf(mm)-paidOf(me):0;
+ const mine=mm?`<div class="mine" style="--c:${COLS[memIdx(me)%3]}"><span>${esc(mr<0?t('myOver'):t('myRem'))}<br><b>${inr(Math.abs(mr))}</b></span><button class="linkbtn" data-go="sum">${esc(t('seeSum'))}</button></div>`:'';
+ el.innerHTML=mine+`<div class="bar2"><select id="fm" aria-label="${esc(t('who'))}">${mOpts}</select><select id="fc" aria-label="${esc(t('cat'))}">${cOpts}</select><button class="btn deskonly" id="addExp">${esc(t('add'))}</button></div>`+body;
+}
+
+function renderDebt(){
+ const el=$('pane-debt');if(!cfg){el.innerHTML='';return}
+ const np=netPairs();
+ const bals=np.length?np.map(p=>`<div class="bal"><div><div class="who2">${dotName(p.creditor)} → ${dotName(p.debtor)}</div><span class="sub">${esc(t('toSettle'))}</span><span class="amt">${inr(p.amt)}</span></div><button class="btn" data-settle="${esc(p.debtor)}|${esc(p.creditor)}|${Math.round(p.amt)}">${esc(t('settle'))}</button></div>`).join('')
+  :(debts.length?`<div class="allok">${esc(t('balanced'))}</div>`:'');
+ const list=[...debts].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));
+ const rows=list.map(d=>`<button class="item" data-dedit="${esc(d.id)}"><span class="m"><b>${dotName(d.from)} → ${dotName(d.to)}</b><span class="meta"><span class="chip${d.kind==='repay'?' r':''}">${esc(t(d.kind==='repay'?'repay':'loan'))}</span>${esc(fmtD(d.date))}</span>${d.note?`<span class="nt">${esc(d.note)}</span>`:''}</span><span class="amt">${inr(+d.amount||0)}</span></button>`).join('');
+ el.innerHTML=`<div class="bar2"><p class="sub" style="margin:0;max-width:62ch;flex:1 1 300px">${esc(t('debtIntro'))}</p><button class="btn deskonly" id="addDebt">${esc(t('addDebt'))}</button></div>
+  <div class="bals">${bals}</div>`+(list.length?`<h2>${esc(t('history'))}</h2><p class="tap">${esc(t('tapHint'))}</p>${rows}`:`<div class="empty">${esc(loaded?t('noDebt'):t('loading'))}</div>`);
 }
 
 function renderCat(){
@@ -351,8 +445,8 @@ function renderCat(){
   const subs=(c.subs||[]).map(s=>{const sv=cs.filter(e=>e.sub===s.id).reduce((a,e)=>a+(+e.amount||0),0);return sv?`<div class="crow s"><span>${nm(s)}</span><div class="b"><i style="width:${sv/tot*100}%"></i></div><span class="v">${inr(sv)}</span></div>`:''}).join('');
   return `<div class="crow"><b>${nm(c)}</b><div class="b"><i style="width:${v/tot*100}%"></i></div><span class="v">${inr(v)}</span></div>${subs}`}).join('');
  const used=new Set(exps.map(e=>e.cat+'/'+e.sub)),usedC=new Set(exps.map(e=>e.cat));
- const mgr=!canWrite?'':`<div class="mgr"><h2>${esc(t('manage'))}</h2>`+cfg.categories.map(c=>`<div class="mcat"><h4><span>${nm(c)} <span class="sub">${esc(lang==='ta'?c.en:c.ta)}</span></span>${usedC.has(c.id)?'':`<button class="ghost" data-rmcat="${esc(c.id)}">${esc(t('del'))}</button>`}</h4>
-  <div class="chips">${(c.subs||[]).map(s=>`<span class="chip">${nm(s)}${used.has(c.id+'/'+s.id)?'<span style="width:8px"></span>':`<button aria-label="${esc(t('del'))}" data-rmsub="${esc(c.id)}|${esc(s.id)}">×</button>`}</span>`).join('')}</div>
+ const mgr=`<div class="mgr"><h2>${esc(t('manage'))}</h2>`+cfg.categories.map(c=>`<div class="mcat"><h4><span>${nm(c)} <span class="sub">${esc(lang==='ta'?c.en:c.ta)}</span></span>${usedC.has(c.id)?'':`<button class="ghost" data-rmcat="${esc(c.id)}">${esc(t('del'))}</button>`}</h4>
+  <div class="chips">${(c.subs||[]).map(s=>`<span class="tag">${nm(s)}${used.has(c.id+'/'+s.id)?'<span style="width:8px"></span>':`<button aria-label="${esc(t('del'))}" data-rmsub="${esc(c.id)}|${esc(s.id)}">×</button>`}</span>`).join('')}</div>
   <form class="inl" data-addsub="${esc(c.id)}"><input name="en" placeholder="${esc(t('nameEn'))}" aria-label="${esc(t('nameEn'))}"><input name="ta" placeholder="${esc(t('nameTa'))}" aria-label="${esc(t('nameTa'))}"><button class="ghost">${esc(t('addSub'))}</button></form></div>`).join('')+
   `<div class="mcat"><h4>${esc(t('addCat'))}</h4><form class="inl" data-addcat="1"><input name="en" placeholder="${esc(t('nameEn'))}" aria-label="${esc(t('nameEn'))}"><input name="ta" placeholder="${esc(t('nameTa'))}" aria-label="${esc(t('nameTa'))}"><button class="ghost">${esc(t('addCat'))}</button></form></div><div class="err" id="cerr"></div></div>`;
  el.innerHTML=`<h2>${esc(t('spentBy'))}</h2>`+rows+mgr;
@@ -360,34 +454,20 @@ function renderCat(){
 
 function renderPl(){
  const el=$('pane-pl');if(!cfg){el.innerHTML='';return}
- el.innerHTML=`<p class="lede" style="margin-top:0">${esc(t('plIntro'))}</p><div class="pl">`+cfg.members.map((m,i)=>`<div class="mcat" style="border-left:5px solid ${COLS[i%3]}"><h4><span>${nm(m)}</span><span>${inr(pledgeOf(m))}</span></h4>`+
-  (m.parts||[]).map((p,j)=>`<div class="prow"><div><label>${esc(t('nameEn'))}</label><input data-pm="${i}" data-pj="${j}" data-pf="en" value="${esc(p.en)}"${canWrite?'':' disabled'}></div><div><label>${esc(t('nameTa'))}</label><input data-pm="${i}" data-pj="${j}" data-pf="ta" value="${esc(p.ta)}"${canWrite?'':' disabled'}></div><div><label>${esc(t('amtS'))}</label><input inputmode="numeric" data-pm="${i}" data-pj="${j}" data-pf="amount" value="${(+p.amount||0).toLocaleString('en-IN')}"${canWrite?'':' disabled'}></div><div></div></div>`).join('')+
-  (canWrite?`<button class="ghost" style="margin-top:10px" data-addpart="${i}">${esc(t('addPart'))}</button>`:'')+`</div>`).join('')+
-  `</div>`+(canWrite?`<div style="margin-top:14px;display:flex;gap:12px;align-items:center"><button class="btn" id="saveP">${esc(t('saveP'))}</button><span id="pmsg" class="sub"></span></div>`:'');
+ el.innerHTML=`<p class="sub" style="margin-top:0">${esc(t('plIntro'))}</p><div class="pl">`+cfg.members.map((m,i)=>`<div class="mcat" style="border-left:5px solid ${COLS[i%3]}"><h4><span>${nm(m)}</span><span>${inr(pledgeOf(m))}</span></h4>`+
+  (m.parts||[]).map((p,j)=>`<div class="prow"><div><label>${esc(t('nameEn'))}</label><input data-pm="${i}" data-pj="${j}" data-pf="en" value="${esc(p.en)}"></div><div><label>${esc(t('nameTa'))}</label><input data-pm="${i}" data-pj="${j}" data-pf="ta" value="${esc(p.ta)}"></div><div><label>${esc(t('amtS'))}</label><input inputmode="numeric" data-pm="${i}" data-pj="${j}" data-pf="amount" value="${(+p.amount||0).toLocaleString('en-IN')}"></div></div>`).join('')+
+  `<button class="ghost" style="margin-top:10px" data-addpart="${i}">${esc(t('addPart'))}</button></div>`).join('')+
+  `</div><div style="margin-top:14px;display:flex;gap:12px;align-items:center"><button class="btn" id="saveP">${esc(t('saveP'))}</button><span id="pmsg" class="sub"></span></div>`;
 }
 
-function renderDebt(){
- const el=$('pane-debt');if(!cfg){el.innerHTML='';return}
- const np=netPairs();
- const sum=np.length?np.map(p=>`<div class="owe"><div>${t('owes')(dotName(p.debtor),dotName(p.creditor))}</div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><b class="amt">${inr(p.amt)}</b>${canWrite?`<button class="btn" data-repay="${esc(p.debtor)}|${esc(p.creditor)}|${Math.round(p.amt)}">${esc(t('repayBtn'))}</button>`:''}</div></div>`).join(''):`<div class="empty">${esc(debtLoaded?(debts.length?t('settled'):t('noDebt')):t('loading'))}</div>`;
- const list=[...debts].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||0)-(a.createdAt||0));
- const rows=list.map(d=>{const dt=d.date?new Date(d.date+'T00:00').toLocaleDateString(lang==='ta'?'ta-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
-  const acts=!canWrite?'':pendingDDel===d.id?`<td><div class="confirm">${esc(t('confirm'))}<button class="ghost" data-dyes="${esc(d.id)}">${esc(t('yes'))}</button><button class="ghost" data-dno="1">${esc(t('no'))}</button></div></td>`:`<td><div class="rowacts"><button class="ghost" data-dedit="${esc(d.id)}">${esc(t('edit'))}</button><button class="ghost" data-ddel="${esc(d.id)}">${esc(t('del'))}</button></div></td>`;
-  return `<tr><td data-l="${esc(t('date'))}">${esc(dt)}</td><td data-l="${esc(t('from'))}">${dotName(d.from)}</td><td data-l="${esc(t('to'))}">${dotName(d.to)}</td><td data-l="${esc(t('kind'))}"><span><span class="kind${d.kind==='repay'?' r':''}">${esc(t(d.kind==='repay'?'repay':'loan'))}</span>${d.note?`<span class="sub">${esc(d.note)}</span>`:''}</span></td><td class="n" data-l="${esc(t('amtS'))}">${inr(+d.amount||0)}</td>${acts}</tr>`}).join('');
- el.innerHTML=`<div class="top" style="align-items:center"><p class="lede" style="margin:0;max-width:60ch">${esc(t('debtIntro'))}</p>${canWrite?`<button class="btn" id="addDebt">${esc(t('addDebt'))}</button>`:''}</div>
-  <div class="owes">${sum}</div>`+(list.length?`<h2>${esc(t('history'))}</h2><div class="scroll"><table class="stack"><thead><tr><th>${esc(t('date'))}</th><th>${esc(t('from'))}</th><th>${esc(t('to'))}</th><th>${esc(t('kind'))}</th><th class="n">${esc(t('amtS'))}</th>${canWrite?'<th></th>':''}</tr></thead><tbody>${rows}</tbody></table></div>`:'');
-}
-
-function personHtml(a){const m=memById(a.by);
- return `<span style="white-space:nowrap"><span class="dot" style="--c:${m?COLS[memIdx(a.by)%3]:'var(--mut)'}"></span><b>${nm(m)||esc(t('someone'))}</b></span>`}
-function catLbl(x){const c=catById(x.cat)||x.c,s=subById(catById(x.cat),x.sub)||x.s;return `${nm(c)||'—'} › ${nm(s)||'—'}`}
-const FL={member:'who',amount:'amtS',date:'date0',cat:'cat',sub:'sub',note:'note',from:'from',to:'to',kind:'kind'};
+const FL={member:'who',amount:'amtS',date:'date0',cat:'cat',sub:'sub',note:'note',from:'gave',to:'got',kind:'kind'};
 function fval(f,x){const v=x?.[f];if(f==='amount')return inr(+v||0);if(['member','from','to'].includes(f))return nm(memById(v))||esc(v);if(f==='date')return esc(fmtD(v));if(f==='cat')return nm(catById(v)||x.c)||esc(v);if(f==='sub')return nm(subById(catById(x.cat),v)||x.s)||esc(v);if(f==='kind')return esc(t(v==='repay'?'repay':'loan'));return esc(v||'—')}
-function diffHtml(b,a,fields){return fields.filter(f=>JSON.stringify(b?.[f]??'')!==JSON.stringify(a?.[f]??'')).map(f=>`${esc(t(FL[f]))}: ${fval(f,b)} → ${fval(f,a)}`).join('<br>')}
+function diffHtml(b,a,fields){return fields.filter(f=>JSON.stringify(b?.[f]??'')!==JSON.stringify(a?.[f]??'')).map(f=>`${esc(t(FL[f]).replace(/\?$/,''))}: ${fval(f,b)} → ${fval(f,a)}`).join('<br>')}
+function catLbl(x){const c=catById(x.cat)||x.c,s=subById(catById(x.cat),x.sub)||x.s;return `${nm(c)||'—'} › ${nm(s)||'—'}`}
 function describe(a){
  const E=['member','amount','date','cat','sub','note'],D=['from','to','amount','kind','date','note'];
- const dE=x=>x?`${dotName(x.member)} · <b style="display:inline">${inr(+x.amount||0)}</b> · ${catLbl(x)}${x.date?' · '+esc(fmtD(x.date)):''}${x.note?` · ${esc(x.note)}`:''}`:'';
- const dD=x=>x?`${dotName(x.from)} → ${dotName(x.to)} · <b style="display:inline">${inr(+x.amount||0)}</b> · ${esc(t(x.kind==='repay'?'repay':'loan'))}${x.date?' · '+esc(fmtD(x.date)):''}${x.note?` · ${esc(x.note)}`:''}`:'';
+ const dE=x=>x?`${dotName(x.member)} · <b>${inr(+x.amount||0)}</b> · ${catLbl(x)}${x.date?' · '+esc(fmtD(x.date)):''}${x.note?` · ${esc(x.note)}`:''}`:'';
+ const dD=x=>x?`${dotName(x.from)} → ${dotName(x.to)} · <b>${inr(+x.amount||0)}</b> · ${esc(t(x.kind==='repay'?'repay':'loan'))}${x.date?' · '+esc(fmtD(x.date)):''}${x.note?` · ${esc(x.note)}`:''}`:'';
  let d='';
  if(a.kind==='exp.add')d=dE(a.after);else if(a.kind==='exp.del')d=dE(a.before);
  else if(a.kind==='exp.edit')d=dE(a.after)+`<br><span class="sub">${diffHtml(a.before,a.after,E)}</span>`;
@@ -401,135 +481,154 @@ function describe(a){
 function renderAct(){const el=$('pane-act');if(!cfg){el.innerHTML='';return}
  const list=audits.filter(a=>!fAct||a.by===fAct);
  const opts=`<option value="">${esc(t('all'))}</option>`+cfg.members.map(m=>`<option value="${esc(m.id)}"${fAct===m.id?' selected':''}>${nm(m)}</option>`).join('');
- const body=!list.length?`<div class="empty">${esc(auditLoaded?t('noAct'):t('loading'))}</div>`:
-  `<div class="scroll"><table class="stack act"><thead><tr><th>${esc(t('time'))}</th><th>${esc(t('person'))}</th><th>${esc(t('action'))}</th></tr></thead><tbody>`+
-  list.slice(0,actLimit).map(a=>`<tr><td data-l="${esc(t('time'))}" style="white-space:nowrap">${esc(fmtT(a.at))}</td><td data-l="${esc(t('person'))}">${personHtml(a)}</td><td class="what" data-l="${esc(t('action'))}"><span>${describe(a)}</span></td></tr>`).join('')+
-  `</tbody></table></div>`+(list.length>actLimit||auditOlder?`<button class="ghost" id="actMore" style="margin-top:12px">${esc(t('more'))}</button>`:'');
- el.innerHTML=`<p class="lede" style="margin-top:0">${esc(t('actIntro'))}</p><div class="filters"><select id="fa" aria-label="${esc(t('person'))}">${opts}</select></div>`+body;}
+ const body=!list.length?`<div class="empty">${esc(loaded?t('noAct'):t('loading'))}</div>`:
+  list.slice(0,actLimit).map(a=>{const m=memById(a.by);return `<div class="arow"><div class="ameta"><span><span class="dot" style="--c:${m?COLS[memIdx(a.by)%3]:'var(--mut)'}"></span>${nm(m)||esc(t('someone'))}</span><span>${esc(fmtT(a.at))}</span></div><div class="ad">${describe(a)}</div></div>`}).join('')+
+  (list.length>actLimit||auditOlder?`<button class="ghost" id="actMore" style="margin-top:12px">${esc(t('more'))}</button>`:'');
+ el.innerHTML=`<p class="sub" style="margin-top:0">${esc(t('actIntro'))}</p><div class="bar2"><select id="fa" aria-label="${esc(t('someone'))}">${opts}</select></div>`+body;}
 async function moreAudit(){const shown=audits.filter(a=>!fAct||a.by===fAct).length;
- if(actLimit<shown){actLimit+=100;renderAct();return}
- if(!auditOlder)return;try{const r=await api('GET','audit?before='+encodeURIComponent(auditOlder));olderAudits=olderAudits.concat(r.audit||[]);audits=audits.concat(r.audit||[]);auditOlder=r.auditOlder;actLimit+=100;renderAct()}catch(e){status(errMsg(e))}}
+ if(actLimit<shown){actLimit+=60;renderAct();return}
+ if(!auditOlder)return;try{const r=await api('GET','audit?before='+encodeURIComponent(auditOlder));olderAudits=olderAudits.concat(r.audit||[]);audits=audits.concat(r.audit||[]);auditOlder=r.auditOlder;actLimit+=60;renderAct()}catch(e){status(errMsg(e))}}
 
-function render(){renderTop();renderExp();renderCat();renderDebt();renderPl();renderAct();
- const ml=$('meLine');ml.hidden=!(canWrite&&cfg&&memById(me));if(!ml.hidden)ml.innerHTML=`${esc(t('youAre'))} ${dotName(me)} <button class="linkbtn" id="signOut">${esc(t('signOut'))}</button>`;
- const show=canWrite&&!!cfg;$('addBtn').hidden=!show;$('fab').hidden=!show||tab!=='exp';
- TABS.forEach(k=>{$('pane-'+k).hidden=tab!==k;$('tab-'+k).setAttribute('aria-selected',tab===k)});}
+function render(){
+ document.documentElement.classList.toggle('signedout',!auth);
+ renderTop();renderExp();renderDebt();renderCat();renderPl();renderAct();
+ const ml=$('meLine');ml.hidden=!(auth&&cfg);if(!ml.hidden)ml.innerHTML=`${esc(t('youAre'))} ${dotName(me)} · <button class="linkbtn" id="signOut">${esc(t('signOut'))}</button>`;
+ const fab=$('fab');fab.hidden=!(auth&&cfg&&(tab==='exp'||tab==='debt'));$('fabBtn').textContent=t(tab==='debt'?'addDebt':'add');
+ ['exp','debt','sum','cat','pl','act'].forEach(k=>{$('pane-'+k).hidden=tab!==k;$('tab-'+k).setAttribute('aria-selected',tab===k)});}
 
-/* ---------- money-owed form ---------- */
+/* ---------- expense form ---------- */
+function drawForm(){
+ $('f-h').textContent=editing?t('editH'):t('addH');
+ [['amt','amt'],['who','who'],['cat','cat'],['sub','sub'],['date','date'],['note','note']].forEach(([id,k])=>$('f-l-'+id).textContent=t(k));
+ $('f-cancel').textContent=t('cancel');$('f-save').textContent=t('save');
+ $('f-who').innerHTML=cfg.members.map((m,i)=>`<button type="button" style="--c:${COLS[i%3]}" aria-pressed="${formWho===m.id}" data-who="${esc(m.id)}">${nm(m)}</button>`).join('');
+ $('f-cat').innerHTML=cfg.categories.map(c=>`<button type="button" class="pk" aria-pressed="${fCatSel===c.id}" data-fcat="${esc(c.id)}">${nm(c)}</button>`).join('');
+ const c=catById(fCatSel);$('f-subwrap').hidden=!c;
+ $('f-sub').innerHTML=(c?.subs||[]).map(s=>`<button type="button" class="pk" aria-pressed="${fSubSel===s.id}" data-fsub="${esc(s.id)}">${nm(s)}</button>`).join('');
+ const dv=$('f-date').value;document.querySelectorAll('#sheet [data-day]').forEach(b=>{b.textContent=t(b.dataset.day==='0'?'today':'yesterday');b.setAttribute('aria-pressed',dv===(b.dataset.day==='0'?today():yday()))});
+ const dz=$('f-delzone');dz.hidden=!editing;
+ if(editing)dz.innerHTML=fDelArm?`<div class="confirm">${esc(t('confirm'))}<button type="button" class="btn" style="background:var(--warn)" data-fdelyes="1">${esc(t('yes'))}</button><button type="button" class="ghost" data-fdelno="1">${esc(t('no'))}</button></div>`:`<button type="button" class="linkbtn danger" data-fdel="1">${esc(t('delExp'))}</button>`;
+ amtHint();}
+function amtHint(){const a=parseAmt($('f-amt').value),m=memById(formWho),h=$('f-amt-h');$('f-words').textContent=inWords(a);
+ if(!m||!a){h.textContent='';h.className='hint';return}
+ const r=overallOf(m)-paidOf(m.id)+(editing&&editing.member===m.id?+editing.amount:0)-a;
+ h.className='hint'+(r<0?' w':'');h.textContent=r<0?t('overW')(inr(-r)):t('afterRem')(inr(r));}
+function openForm(e){if(!cfg)return;editing=e||null;fDelArm=false;
+ formWho=e?.member||me||'';fCatSel=e?.cat||ls.get('hf-lastcat')||'';if(!catById(fCatSel))fCatSel='';fSubSel=e?.sub||'';
+ $('f-amt').value=e?(+e.amount).toLocaleString('en-IN'):'';$('f-date').value=e?.date||today();$('f-note').value=e?.note||'';$('f-err').textContent='';
+ drawForm();$('sheet').hidden=false;if(history.state?.m!=='f')history.pushState({tab,m:'f'},'');$('sheet').querySelector('.sbody').scrollTop=0;if(!e)setTimeout(()=>$('f-amt').focus(),60);}
+function hideForm(){$('sheet').hidden=true;editing=null}
+function closeForm(){if(history.state?.m==='f')history.back();else hideForm()}
+$('sheet').onclick=async ev=>{if(ev.target.id==='sheet')return closeForm();const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.who){formWho=b.dataset.who;drawForm()}
+ else if(b.dataset.fcat){if(fCatSel!==b.dataset.fcat){fCatSel=b.dataset.fcat;fSubSel=''}drawForm();$('f-subwrap').scrollIntoView({block:'nearest',behavior:'smooth'})}
+ else if(b.dataset.fsub){fSubSel=b.dataset.fsub;drawForm()}
+ else if(b.dataset.day){$('f-date').value=b.dataset.day==='0'?today():yday();drawForm()}
+ else if(b.dataset.fdel){fDelArm=true;drawForm()}
+ else if(b.dataset.fdelno){fDelArm=false;drawForm()}
+ else if(b.dataset.fdelyes){const id=editing.id;b.disabled=true;try{applyState(await api('DELETE','expenses/'+id));closeForm();toast(t('deletedT'))}catch(e){$('f-err').textContent=errMsg(e);b.disabled=false}}
+ else if(b.id==='f-x'||b.id==='f-cancel')closeForm()};
+$('f-amt').oninput=()=>{const a=parseAmt($('f-amt').value);$('f-amt').value=a?a.toLocaleString('en-IN'):'';amtHint()};
+$('f-date').onchange=drawForm;
+let saving=false;
+$('form').onsubmit=async ev=>{ev.preventDefault();if(saving)return;
+ const a=parseAmt($('f-amt').value),err=$('f-err');err.textContent='';
+ if(!(a>0)){err.textContent=t('errAmt');$('f-amt').focus();return}
+ if(!formWho)return err.textContent=t('errWho');
+ if(!fCatSel||!fSubSel)return err.textContent=t('errCat');
+ const rec={member:formWho,amount:a,date:$('f-date').value||today(),cat:fCatSel,sub:fSubSel,note:$('f-note').value.trim().slice(0,200)};
+ saving=true;$('f-save').disabled=true;
+ try{const id=editing?editing.id:newId();applyState(await api('PUT','expenses/'+id,rec));ls.set('hf-lastcat',fCatSel);closeForm();toast(t('savedT')(inr(a)))}
+ catch(e){err.textContent=errMsg(e)}finally{saving=false;$('f-save').disabled=false}};
+
+/* ---------- family transfer form ---------- */
+function owedNow(){const base=debts.filter(d=>!dEditing||d.id!==dEditing.id);return netPairs(base).find(p=>p.debtor===dGave&&p.creditor===dGot)?.amt||0}
 function drawDebtForm(){
+ $('d-h').textContent=dEditing?t('editDebt'):dKind==='repay'?t('settleH'):t('debtH');
+ [['kind','kind'],['gave','gave'],['got','got'],['amt','amt'],['date','date'],['note','note']].forEach(([id,k])=>$('d-l-'+id).textContent=t(k));
+ $('d-cancel').textContent=t('cancel');$('d-save').textContent=t('save');
+ $('d-kind').querySelectorAll('button').forEach(b=>{b.textContent=t(b.dataset.kind);b.setAttribute('aria-pressed',b.dataset.kind===dKind)});
  const pick=(sel,attr)=>cfg.members.map((m,i)=>`<button type="button" style="--c:${COLS[i%3]}" aria-pressed="${sel===m.id}" ${attr}="${esc(m.id)}">${nm(m)}</button>`).join('');
  $('d-gave').innerHTML=pick(dGave,'data-dgave');$('d-got').innerHTML=pick(dGot,'data-dgot');
- $('d-kind').querySelectorAll('button').forEach(b=>{b.textContent=t(b.dataset.kind);b.setAttribute('aria-pressed',b.dataset.kind===dKind)});
+ const dv=$('d-date').value;document.querySelectorAll('#dsheet [data-dday]').forEach(b=>{b.textContent=t(b.dataset.dday==='0'?'today':'yesterday');b.setAttribute('aria-pressed',dv===(b.dataset.dday==='0'?today():yday()))});
+ const dz=$('d-delzone');dz.hidden=!dEditing;
+ if(dEditing)dz.innerHTML=dDelArm?`<div class="confirm">${esc(t('confirm'))}<button type="button" class="btn" style="background:var(--warn)" data-ddelyes="1">${esc(t('yes'))}</button><button type="button" class="ghost" data-ddelno="1">${esc(t('no'))}</button></div>`:`<button type="button" class="linkbtn danger" data-ddel="1">${esc(t('delTr'))}</button>`;
  debtHint();}
-function owedNow(){const base=debts.filter(d=>!dEditing||d.id!==dEditing.id);return netPairs(base).find(p=>p.debtor===dGave&&p.creditor===dGot)?.amt||0}
-function debtHint(){const a=parseAmt($('d-amt').value),h=$('d-hint'),fw=$('d-full');
+function debtHint(){const a=parseAmt($('d-amt').value),h=$('d-hint');$('d-words').textContent=inWords(a);
  const owed=dKind==='repay'&&dGave&&dGot&&dGave!==dGot?owedNow():0;
- fw.innerHTML=owed?`${t('owes')(dotName(dGave),dotName(dGot))} ${inr(owed)}<br><button type="button" class="linkbtn" data-full="1">${esc(t('payFull'))}</button> <span>· ${esc(t('partHint'))}</span>`:'';
+ $('d-full').innerHTML=owed?`<div class="fullbox"><div class="sub">${esc(t('nowBal'))}: ${dotName(dGot)} → ${dotName(dGave)}</div><div style="font:800 24px Archivo,sans-serif;margin:4px 0 8px">${inr(owed)}</div><button type="button" class="ghost" data-full="1">${esc(t('payFull')(inr(owed)))}</button><div class="hint">${esc(t('partHint'))}</div></div>`:'';
  if(!dGave||!dGot||dGave===dGot||!a){h.innerHTML='';return}
  const base=debts.filter(d=>!dEditing||d.id!==dEditing.id);
  const np=netPairs([...base,{from:dGave,to:dGot,amount:a}]).filter(p=>[p.debtor,p.creditor].includes(dGave)&&[p.debtor,p.creditor].includes(dGot));
  const warn=dKind==='repay'&&a>owed+0.5?`<div class="hint w">${esc(t('overRepay')(inr(a-owed)))}</div>`:'';
- h.innerHTML=esc(t('after'))+' '+(np.length?t('owes')(dotName(np[0].debtor),dotName(np[0].creditor))+' '+inr(np[0].amt):esc(t('settled')))+warn;}
-function openDebt(d,p){if(!cfg)return;dEditing=d||null;dGave=d?.from||p?.from||'';dGot=d?.to||p?.to||'';dKind=d?.kind||p?.kind||'loan';
- $('d-h').textContent=d?t('editDebt'):p?.kind==='repay'?t('repayH'):t('debtH');
- [['kind','kind'],['gave','gave'],['got','got'],['amt','amt'],['date','date'],['note','note']].forEach(([id,k])=>$('d-l-'+id).textContent=t(k));
- $('d-cancel').textContent=t('cancel');$('d-save').textContent=t('save');
- $('d-amt').value=d?(+d.amount).toLocaleString('en-IN'):p?.amount?Math.round(p.amount).toLocaleString('en-IN'):'';$('d-date').value=d?.date||new Date().toLocaleDateString('en-CA');$('d-note').value=d?.note||'';$('d-err').textContent='';
- drawDebtForm();$('dsheet').hidden=false;}
-function closeDebt(){$('dsheet').hidden=true;dEditing=null}
-$('dform').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
+ h.innerHTML=esc(t('after'))+' '+(np.length?`${dotName(np[0].creditor)} → ${dotName(np[0].debtor)} · ${esc(t('toSettle'))} <b>${inr(np[0].amt)}</b>`:esc(t('balanced')))+warn;}
+function openDebt(d,p){if(!cfg)return;dEditing=d||null;dDelArm=false;dGave=d?.from||p?.from||'';dGot=d?.to||p?.to||'';dKind=d?.kind||p?.kind||'loan';
+ $('d-amt').value=d?(+d.amount).toLocaleString('en-IN'):p?.amount?Math.round(p.amount).toLocaleString('en-IN'):'';$('d-date').value=d?.date||today();$('d-note').value=d?.note||'';$('d-err').textContent='';
+ drawDebtForm();$('dsheet').hidden=false;if(history.state?.m!=='d')history.pushState({tab,m:'d'},'');$('dsheet').querySelector('.sbody').scrollTop=0}
+function hideDebt(){$('dsheet').hidden=true;dEditing=null}
+function closeDebt(){if(history.state?.m==='d')history.back();else hideDebt()}
+$('dsheet').onclick=async ev=>{if(ev.target.id==='dsheet')return closeDebt();const b=ev.target.closest('button');if(!b)return;
  if(b.dataset.dgave){dGave=b.dataset.dgave;if(dGot===dGave)dGot='';drawDebtForm()}
  else if(b.dataset.dgot){dGot=b.dataset.dgot;if(dGave===dGot)dGave='';drawDebtForm()}
  else if(b.dataset.kind){dKind=b.dataset.kind;drawDebtForm()}
- else if(b.dataset.full){$('d-amt').value=Math.round(owedNow()).toLocaleString('en-IN');debtHint()}};
-$('d-amt').oninput=()=>{const a=parseAmt($('d-amt').value);if(a)$('d-amt').value=a.toLocaleString('en-IN');debtHint()};
-$('d-cancel').onclick=closeDebt;
-$('dsheet').onclick=ev=>{if(ev.target.id==='dsheet')closeDebt()};
+ else if(b.dataset.full){$('d-amt').value=Math.round(owedNow()).toLocaleString('en-IN');debtHint()}
+ else if(b.dataset.dday){$('d-date').value=b.dataset.dday==='0'?today():yday();drawDebtForm()}
+ else if(b.dataset.ddel){dDelArm=true;drawDebtForm()}
+ else if(b.dataset.ddelno){dDelArm=false;drawDebtForm()}
+ else if(b.dataset.ddelyes){const id=dEditing.id;b.disabled=true;try{applyState(await api('DELETE','debts/'+id));closeDebt();toast(t('deletedT'))}catch(e){$('d-err').textContent=errMsg(e);b.disabled=false}}
+ else if(b.id==='d-x'||b.id==='d-cancel')closeDebt()};
+$('d-amt').oninput=()=>{const a=parseAmt($('d-amt').value);$('d-amt').value=a?a.toLocaleString('en-IN'):'';debtHint()};
+$('d-date').onchange=drawDebtForm;
 let dSaving=false;
 $('dform').onsubmit=async ev=>{ev.preventDefault();if(dSaving)return;
- const a=parseAmt($('d-amt').value),err=$('d-err');
- if(!dGave||!dGot)return err.textContent=t('errWho');if(dGave===dGot)return err.textContent=t('errSame');if(!(a>0))return err.textContent=t('errAmt');
- const rec={from:dGave,to:dGot,amount:a,kind:dKind,date:$('d-date').value,note:$('d-note').value.trim().slice(0,200)};
+ const a=parseAmt($('d-amt').value),err=$('d-err');err.textContent='';
+ if(!dGave||!dGot)return err.textContent=t('errWho');if(dGave===dGot)return err.textContent=t('errSame');
+ if(!(a>0)){err.textContent=t('errAmt');$('d-amt').focus();return}
+ const rec={from:dGave,to:dGot,amount:a,kind:dKind,date:$('d-date').value||today(),note:$('d-note').value.trim().slice(0,200)};
  dSaving=true;$('d-save').disabled=true;
- try{const id=dEditing?dEditing.id:newId();applyState(await api('PUT','debts/'+id,rec));closeDebt()}
- catch(e){err.textContent=errMsg(e)}
- finally{dSaving=false;$('d-save').disabled=false}};
-
-/* ---------- form ---------- */
-const parseAmt=v=>+String(v).replace(/[^\d.]/g,'')||0;
-function fillSubs(sel){const c=catById($('f-cat').value);$('f-sub').innerHTML=(c?.subs||[]).map(s=>`<option value="${esc(s.id)}"${s.id===sel?' selected':''}>${nm(s)}</option>`).join('')}
-function amtHint(){const a=parseAmt($('f-amt').value),m=memById(formWho),h=$('f-amt-h');if(!m||!a){h.textContent='';h.className='hint';return}
- let r=overallOf(m)-paidOf(m.id)+(editing&&editing.member===m.id?+editing.amount:0)-a;
- h.className='hint'+(r<0?' w':'');h.textContent=r<0?t('overW')(inr(-r)):t('afterRem')(inr(r));}
-function drawWho(){$('f-who').innerHTML=cfg.members.map((m,i)=>`<button type="button" style="--c:${COLS[i%3]}" aria-pressed="${formWho===m.id}" data-who="${esc(m.id)}">${nm(m)}</button>`).join('')}
-function openForm(e){if(!cfg)return;editing=e||null;formWho=e?.member||fMem||'';
- $('f-h').textContent=e?t('editH'):t('addH');drawWho();
- $('f-amt').value=e?(+e.amount).toLocaleString('en-IN'):'';$('f-date').value=e?.date||new Date().toLocaleDateString('en-CA');
- $('f-cat').innerHTML=cfg.categories.map(c=>`<option value="${esc(c.id)}">${nm(c)}</option>`).join('');
- if(e)$('f-cat').value=e.cat;fillSubs(e?.sub);$('f-note').value=e?.note||'';$('f-err').textContent='';amtHint();
- $('sheet').hidden=false;setTimeout(()=>$('f-amt').focus(),50);}
-function closeForm(){$('sheet').hidden=true;editing=null}
-$('f-who').onclick=ev=>{const b=ev.target.closest('[data-who]');if(!b)return;formWho=b.dataset.who;drawWho();amtHint()};
-$('f-cat').onchange=()=>fillSubs();
-$('f-amt').oninput=()=>{const a=parseAmt($('f-amt').value);if(a)$('f-amt').value=a.toLocaleString('en-IN');amtHint()};
-$('f-cancel').onclick=closeForm;
-$('sheet').onclick=ev=>{if(ev.target.id==='sheet')closeForm()};
-document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(!$('sheet').hidden)closeForm();if(!$('dsheet').hidden)closeDebt()});
-let saving=false;
-$('form').onsubmit=async ev=>{ev.preventDefault();if(saving)return;
- const a=parseAmt($('f-amt').value);const err=$('f-err');
- if(!formWho)return err.textContent=t('errWho');if(!(a>0))return err.textContent=t('errAmt');
- if(!$('f-cat').value||!$('f-sub').value)return err.textContent=t('errCat');
- const rec={member:formWho,amount:a,date:$('f-date').value,cat:$('f-cat').value,sub:$('f-sub').value,note:$('f-note').value.trim().slice(0,200)};
- saving=true;$('f-save').disabled=true;
- try{const id=editing?editing.id:newId();applyState(await api('PUT','expenses/'+id,rec));closeForm()}
- catch(e){err.textContent=errMsg(e)}
- finally{saving=false;$('f-save').disabled=false}};
+ try{const id=dEditing?dEditing.id:newId();applyState(await api('PUT','debts/'+id,rec));closeDebt();toast(t('savedT')(inr(a)))}
+ catch(e){err.textContent=errMsg(e)}finally{dSaving=false;$('d-save').disabled=false}};
 
 /* ---------- page events ---------- */
-$('l-en').onclick=()=>{lang='en';try{localStorage.setItem('hf-lang',lang)}catch(e){}applyLang()};
-$('l-ta').onclick=()=>{lang='ta';try{localStorage.setItem('hf-lang',lang)}catch(e){}applyLang()};
-$('addBtn').onclick=()=>{if(!needMe())openForm()};$('addBtn2').onclick=()=>{if(!needMe())openForm()};
-TABS.forEach(k=>$('tab-'+k).onclick=()=>{tab=k;render()});
-document.addEventListener('change',ev=>{if(ev.target.id==='fa'){fAct=ev.target.value;actLimit=100;renderAct()}if(ev.target.id==='fm'){fMem=ev.target.value;renderExp()}if(ev.target.id==='fc'){fCat=ev.target.value;renderExp()}});
-const slug=s=>(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||('x'+Date.now().toString(36));
+$('l-en').onclick=()=>setLang('en');$('l-ta').onclick=()=>setLang('ta');
+// Phone Back button: closes an open form first, then returns from any tab to Expenses, and only then leaves the app.
+function goTab(k){if(k===tab)return;
+ if(k==='exp'&&history.state?.tab&&history.state.tab!=='exp')history.back();
+ else if(tab==='exp')history.pushState({tab:k},'');else history.replaceState({tab:k},'');
+ tab=k;render();scrollTo({top:0})}
+addEventListener('popstate',e=>{const s=e.state||{};if(s.m!=='f')hideForm();if(s.m!=='d')hideDebt();const nt=s.tab||'exp';if(nt!==tab){tab=nt;render()}});
+['exp','debt','sum','cat','pl','act'].forEach(k=>$('tab-'+k).onclick=()=>goTab(k));
+$('fabBtn').onclick=()=>tab==='debt'?openDebt():openForm();
+document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(!$('sheet').hidden)closeForm();if(!$('dsheet').hidden)closeDebt()});
+document.addEventListener('change',ev=>{const id=ev.target.id;if(id==='fa'){fAct=ev.target.value;actLimit=60;renderAct()}if(id==='fm'){fMem=ev.target.value;renderExp()}if(id==='fc'){fCat=ev.target.value;renderExp()}});
 let cfgBusy=false;
 async function cfgOp(op){if(cfgBusy)return false;cfgBusy=true;
- try{applyState(await api('POST','config',op));return true}catch(e){const c=$('cerr');if(c)c.textContent=errMsg(e);else status(errMsg(e));return false}finally{cfgBusy=false}}
+ try{applyState(await api('POST','config',op));return true}catch(e){const c=$('cerr');if(c&&tab==='cat')c.textContent=errMsg(e);else status(errMsg(e));return false}finally{cfgBusy=false}}
 const clone=()=>JSON.parse(JSON.stringify(cfg));
-document.addEventListener('click',async ev=>{
- const b=ev.target.closest('button');if(!b)return;
- if(b.closest('#dform'))return;
- if(b.closest('#lform'))return;
- if(b.id==='signOut'){signOut();return}
- if(b.id==='actMore'){moreAudit();return}
- const isWrite=['addDebt','saveP','addExp'].includes(b.id)||['dedit','ddel','edit','del','rmsub','rmcat','addpart','repay'].some(k=>b.dataset[k]);
- if(isWrite&&needMe())return;
- if(b.id==='addDebt'){openDebt()}
- else if(b.id==='addExp'){openForm()}
- else if(b.dataset.repay){const [f,to,a]=b.dataset.repay.split('|');openDebt(null,{kind:'repay',from:f,to,amount:+a})}
- else if(b.dataset.dedit){openDebt(debts.find(d=>d.id===b.dataset.dedit))}
- else if(b.dataset.ddel){pendingDDel=b.dataset.ddel;renderDebt()}
- else if(b.dataset.dno){pendingDDel=null;renderDebt()}
- else if(b.dataset.dyes){const id=b.dataset.dyes;pendingDDel=null;renderDebt();try{applyState(await api('DELETE','debts/'+id))}catch(e){status(errMsg(e))}}
- else if(b.dataset.edit){openForm(exps.find(e=>e.id===b.dataset.edit))}
- else if(b.dataset.del){pendingDel=b.dataset.del;renderExp()}
- else if(b.dataset.no){pendingDel=null;renderExp()}
- else if(b.dataset.yes){const id=b.dataset.yes;pendingDel=null;renderExp();try{applyState(await api('DELETE','expenses/'+id))}catch(e){status(errMsg(e))}}
- else if(b.dataset.rmsub){const [c,s]=b.dataset.rmsub.split('|');await cfgOp({op:'rmSub',cat:c,sub:s})}
- else if(b.dataset.rmcat){await cfgOp({op:'rmCat',cat:b.dataset.rmcat})}
- else if(b.dataset.addpart){const n=readPledges();n.members[+b.dataset.addpart].parts.push({en:'',ta:'',amount:0});cfg=n;renderPl()}
- else if(b.id==='saveP'){const n=readPledges();if(await cfgOp({op:'pledges',members:n.members.map(m=>({id:m.id,parts:m.parts}))})){const p=$('pmsg');if(p)p.textContent=t('saved')}}
-});
 function readPledges(){const n=clone();document.querySelectorAll('[data-pm]').forEach(i=>{const p=n.members[+i.dataset.pm].parts[+i.dataset.pj];p[i.dataset.pf]=i.dataset.pf==='amount'?parseAmt(i.value):i.value.trim()});return n}
-document.addEventListener('submit',async ev=>{const f=ev.target;if(!f.matches('[data-addcat],[data-addsub]'))return;ev.preventDefault();if(needMe())return;
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button');if(!b||b.closest('.sheet')||b.id==='fabBtn')return;
+ if(b.id==='signOut')signOut();
+ else if(b.dataset.go)goTab(b.dataset.go);
+ else if(b.id==='actMore')moreAudit();
+ else if(b.id==='addExp')openForm();
+ else if(b.id==='addDebt')openDebt();
+ else if(b.dataset.edit)openForm(exps.find(e=>e.id===b.dataset.edit));
+ else if(b.dataset.dedit)openDebt(debts.find(d=>d.id===b.dataset.dedit));
+ else if(b.dataset.settle){const [f,to,a]=b.dataset.settle.split('|');openDebt(null,{kind:'repay',from:f,to,amount:+a})}
+ else if(b.dataset.rmsub){const [c,s]=b.dataset.rmsub.split('|');await cfgOp({op:'rmSub',cat:c,sub:s})}
+ else if(b.dataset.rmcat)await cfgOp({op:'rmCat',cat:b.dataset.rmcat});
+ else if(b.dataset.addpart){const n=readPledges();n.members[+b.dataset.addpart].parts.push({en:'',ta:'',amount:0});cfg=n;renderPl()}
+ else if(b.id==='saveP'){const n=readPledges();if(await cfgOp({op:'pledges',members:n.members.map(m=>({id:m.id,parts:m.parts}))}))toast(t('saved'))}
+});
+document.addEventListener('submit',async ev=>{const f=ev.target;if(!f.matches('[data-addcat],[data-addsub]'))return;ev.preventDefault();
  const en=f.en.value.trim(),ta=f.ta.value.trim();if(!en&&!ta)return;
- await cfgOp(f.dataset.addcat?{op:'addCat',en,ta}:{op:'addSub',cat:f.dataset.addsub,en,ta})});
+ if(await cfgOp(f.dataset.addcat?{op:'addCat',en,ta}:{op:'addSub',cat:f.dataset.addsub,en,ta}))toast(t('saved'))});
 
-/* ---------- data ---------- */
+/* ---------- start ---------- */
 applyLang();
 if(auth){status(t('loading'));load()}else openLogin();
-// Refresh every 30 s while open (skipped while a form is open or someone is typing), and when the app comes back to the front.
+// Refresh every 30 s while open (not while a form is open or someone is typing), and when the app comes back to the front.
 const idle=()=>auth&&document.visibilityState==='visible'&&$('sheet').hidden&&$('dsheet').hidden&&$('lsheet').hidden&&tab!=='pl'&&!document.activeElement?.matches?.('input,select');
 setInterval(()=>{if(idle())load()},30000);
 document.addEventListener('visibilitychange',()=>{if(idle())load()});
