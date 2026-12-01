@@ -68,7 +68,9 @@ const getList = async (store, key) => ((await store.get(key, { type: "json" })) 
 
 async function addAudit(store, by, kind, data) {
   const at = Date.now();
-  await mutate(store, monthKey(at), { items: [] }, (d) => { d.items.push({ at, by, kind, ...data }); });
+  const entry = { at, by, kind, ...data };
+  await mutate(store, monthKey(at), { items: [] }, (d) => { d.items.push(entry); });
+  return entry;
 }
 async function readAudit(store, beforeMonth) {
   const { blobs } = await store.list({ prefix: "audit-" });
@@ -133,7 +135,7 @@ async function putRecord(store, cfg, me, kind, id, body) {
     return old;
   });
   const snap = kind === "exp" ? (x) => snapE(cfg, x) : snapD;
-  await addAudit(store, me, `${kind === "exp" ? "exp" : "debt"}.${before ? "edit" : "add"}`, { before: before ? snap(before) : null, after: snap(rec) });
+  return addAudit(store, me, `${kind === "exp" ? "exp" : "debt"}.${before ? "edit" : "add"}`, { before: before ? snap(before) : null, after: snap(rec) });
 }
 async function deleteRecord(store, cfg, me, kind, id) {
   const key = kind === "exp" ? "expenses" : "debts";
@@ -142,7 +144,7 @@ async function deleteRecord(store, cfg, me, kind, id) {
     if (i < 0) return null;
     return d.items.splice(i, 1)[0];
   });
-  if (old) await addAudit(store, me, `${kind === "exp" ? "exp" : "debt"}.del`, { before: kind === "exp" ? snapE(cfg, old) : snapD(old) });
+  return old ? addAudit(store, me, `${kind === "exp" ? "exp" : "debt"}.del`, { before: kind === "exp" ? snapE(cfg, old) : snapD(old) }) : null;
 }
 
 // ---------- config changes ----------
@@ -191,12 +193,20 @@ async function configOp(store, me, body) {
     } else throw new HttpError(400, "bad_op");
     return c;
   });
-  if (auditRec) await addAudit(store, me, ...auditRec);
-  return cfg;
+  const entry = auditRec ? await addAudit(store, me, ...auditRec) : null;
+  return { cfg, entry };
 }
 
 // ---------- router ----------
-export async function handle(req, store, env) {
+// hooks.onActivity(entry, state, origin) is called after every recorded change (used to send emails).
+export async function handle(req, store, env, hooks = {}) {
+  const after = async (entry, cfg) => {
+    const state = await fullState(store, cfg);
+    if (entry && hooks.onActivity) {
+      try { await hooks.onActivity(entry, state, new URL(req.url).origin); } catch (e) { console.error("onActivity failed", e); }
+    }
+    return json(state);
+  };
   try {
     const url = new URL(req.url);
     const [route = "", id] = url.pathname.replace(/^\/api\/?/, "").split("/").filter(Boolean);
@@ -215,12 +225,13 @@ export async function handle(req, store, env) {
     if (route === "expenses" || route === "debts") {
       if (!ID_RE.test(id || "")) throw new HttpError(400, "bad_id");
       const kind = route === "expenses" ? "exp" : "debt";
-      if (req.method === "PUT") await putRecord(store, cfg, me, kind, id, body);
-      else if (req.method === "DELETE") await deleteRecord(store, cfg, me, kind, id);
+      let entry;
+      if (req.method === "PUT") entry = await putRecord(store, cfg, me, kind, id, body);
+      else if (req.method === "DELETE") entry = await deleteRecord(store, cfg, me, kind, id);
       else throw new HttpError(405, "method");
-      return json(await fullState(store, cfg));
+      return after(entry, cfg);
     }
-    if (route === "config" && req.method === "POST") return json(await fullState(store, await configOp(store, me, body)));
+    if (route === "config" && req.method === "POST") { const r = await configOp(store, me, body); return after(r.entry, r.cfg); }
     throw new HttpError(404, "not_found");
   } catch (e) {
     if (e instanceof HttpError) return json({ error: e.code }, e.status);
