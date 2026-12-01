@@ -1,0 +1,9 @@
+{
+  "name": "House Fund",
+  "short_name": "House Fund",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#b5432a",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
