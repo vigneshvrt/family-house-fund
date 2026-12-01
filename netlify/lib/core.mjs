@@ -171,6 +171,15 @@ async function configOp(store, me, body) {
       const cat = c.categories.find((x) => x.id === body.cat); const sub = cat?.subs.find((s) => s.id === body.sub); if (!sub) return c;
       if (expenses.some((e) => e.cat === cat.id && e.sub === sub.id)) throw new HttpError(409, "in_use");
       cat.subs = cat.subs.filter((s) => s !== sub); auditRec = ["sub.del", { c: lbl(cat), s: lbl(sub) }];
+    } else if (op === "budget") {
+      // Optional budget per category: a positive amount, or empty to remove it.
+      const cat = c.categories.find((x) => x.id === body.cat); if (!cat) throw new HttpError(400, "bad_category");
+      const raw = body.budget;
+      const next = raw === null || raw === "" || raw === undefined || Number(raw) === 0 ? null : Math.round(Number(raw));
+      if (next !== null && !(next > 0 && next < 1e11)) throw new HttpError(400, "bad_amount");
+      const before = cat.budget ?? null;
+      if (next === null) delete cat.budget; else cat.budget = next;
+      if (before !== next) auditRec = ["budget", { c: lbl(cat), before, after: next }];
     } else if (op === "pledges") {
       const before = c.members.map((m) => ({ id: m.id, amount: pledgeOf(m) }));
       for (const upd of body.members || []) {
