@@ -54,6 +54,28 @@ Each person signs in with their **own PIN**, and every change is recorded in the
 - On the phone: open the link in Chrome → ⋮ menu → **Add to Home screen**. It then opens like an app.
 - They stay signed in on that phone until they tap **Sign out**.
 
+## Email updates (optional)
+
+After every change (expense, family transfer, budget, category or share change), the app emails the family:
+who did it, what changed, and everyone's remaining share, with a button to open the app.
+If these settings are missing, no emails are sent and the app works as normal.
+
+1. **Turn on 2-Step Verification** for the sending Gmail account (vigneshvp2727@gmail.com):
+   Google Account → *Security* → *2-Step Verification*.
+2. **Create an App password:** open https://myaccount.google.com/apppasswords, type a name such as
+   `House Fund`, and click *Create*. Copy the 16-letter password it shows. This is **not** your normal Gmail password.
+3. **Add three environment variables** in Netlify: your project → *Project configuration* → *Environment variables*:
+   | Key | Value |
+   |---|---|
+   | `GMAIL_USER` | `vigneshvp2727@gmail.com` |
+   | `GMAIL_APP_PASSWORD` | the 16-letter App password (spaces are fine) |
+   | `MAIL_TO` | everyone who should get the emails, separated by commas, e.g. `vigneshvp2727@gmail.com, appa@gmail.com, gowtham@gmail.com` |
+4. **Redeploy:** *Deploys* → *Trigger deploy* → *Deploy project*.
+5. Add a small test expense in the app and check that the email arrives (look in Spam the first time and mark it "Not spam").
+
+To stop the emails, delete `MAIL_TO` and redeploy. To change who gets them, edit `MAIL_TO` and redeploy.
+If you ever change your Google password, Google cancels App passwords, so create a new one and update `GMAIL_APP_PASSWORD`.
+
 ## Good to know
 
 - **Wrong PINs:** after 5 wrong tries, that person is locked out for 5 minutes.
